@@ -1,0 +1,524 @@
+{
+    "note":  {
+                 "en":  "These lessons are educational. The CryptoLab API performs the real operations; the app never re-implements the algorithms.",
+                 "ar":  "هذه الدروس تعليمية. تنفّذ واجهة CryptoLab العمليات الحقيقية، ولا يعيد التطبيق تنفيذ الخوارزميات."
+             },
+    "algorithms":  [
+                       {
+                           "id":  "md5",
+                           "name":  "MD5",
+                           "category":  "hashing",
+                           "difficulty":  "beginner",
+                           "quizId":  "md5-basics",
+                           "tagline":  {
+                                           "en":  "A fast 128-bit fingerprint for data.",
+                                           "ar":  "بصمة سريعة 128 بت للبيانات."
+                                       },
+                           "overview":  {
+                                            "en":  "MD5 (Message Digest 5) takes any input and produces a fixed 128-bit digest, usually written as 32 hexadecimal characters. The same input always gives the same digest, but changing one character changes almost the whole output.",
+                                            "ar":  "تأخذ خوارزمية MD5 (Message Digest 5) أي مدخل وتنتج بصمة ثابتة طولها 128 بت، تُكتب عادة كـ32 حرفًا سادس عشريًا. يعطي نفس المدخل دائمًا نفس البصمة، لكن تغيير حرف واحد يغيّر معظم الناتج."
+                                        },
+                           "problem":  {
+                                           "en":  "How can you check that a file or message did not change without storing the whole file? A hash acts like a small fingerprint: if the data changes, the fingerprint changes too.",
+                                           "ar":  "كيف تتحقق من أن ملفًا أو رسالة لم تتغير دون تخزين الملف كاملًا؟ تعمل التجزئة كبصمة صغيرة: إذا تغيّرت البيانات تغيّرت البصمة أيضًا."
+                                       },
+                           "howItWorks":  {
+                                              "en":  "MD5 pads the message so its length fits a 512-bit block boundary, then processes each block through 64 rounds of addition, rotation and nonlinear functions. It keeps four 32-bit state words and outputs their final value.",
+                                              "ar":  "تُضيف MD5 حشوًا للرسالة حتى يتوافق طولها مع حدود كتل 512 بت، ثم تعالج كل كتلة عبر 64 دورة من الجمع والدوران والدوال غير الخطية. تحتفظ بأربع كلمات حالة بطول 32 بت وتخرج قيمتها النهائية."
+                                          },
+                           "steps":  [
+                                         {
+                                             "title":  {
+                                                           "en":  "1. Encode the input",
+                                                           "ar":  "1. ترميز المدخل"
+                                                       },
+                                             "body":  {
+                                                          "en":  "The text is converted to bytes using UTF-8. Every later step works on those bytes, not on characters.",
+                                                          "ar":  "يُحوّل النص إلى بايتات باستخدام UTF-8. كل الخطوات التالية تعمل على البايتات وليس على الحروف."
+                                                      }
+                                         },
+                                         {
+                                             "title":  {
+                                                           "en":  "2. Pad the message",
+                                                           "ar":  "2. حشو الرسالة"
+                                                       },
+                                             "body":  {
+                                                          "en":  "A single 1 bit is appended, followed by zeros until the length is 64 bits short of a multiple of 512. The original bit length is then appended as a 64-bit value.",
+                                                          "ar":  "تُضاف بتة واحدة قيمتها 1، ثم أصفار حتى يصبح الطول أقل بـ64 بت من مضاعف 512. بعد ذلك يُضاف الطول الأصلي بالبتات كقيمة 64 بت."
+                                                      }
+                                         },
+                                         {
+                                             "title":  {
+                                                           "en":  "3. Initialize the state",
+                                                           "ar":  "3. تهيئة الحالة"
+                                                       },
+                                             "body":  {
+                                                          "en":  "Four fixed 32-bit words are loaded: A = 67452301, B = efcdab89, C = 98badcfe, D = 10325476.",
+                                                          "ar":  "تُحمّل أربع كلمات ثابتة بطول 32 بت: A = 67452301 و B = efcdab89 و C = 98badcfe و D = 10325476."
+                                                      }
+                                         },
+                                         {
+                                             "title":  {
+                                                           "en":  "4. Run 64 rounds per block",
+                                                           "ar":  "4. تنفيذ 64 دورة لكل كتلة"
+                                                       },
+                                             "body":  {
+                                                          "en":  "Each 512-bit block is split into sixteen 32-bit words. The rounds mix those words with the state using four nonlinear functions, modular addition and left rotations.",
+                                                          "ar":  "تُقسّم كل كتلة 512 بت إلى ست عشرة كلمة بطول 32 بت. تمزج الدورات هذه الكلمات مع الحالة باستخدام أربع دوال غير خطية وجمع معياري ودورانات يسارية."
+                                                      }
+                                         },
+                                         {
+                                             "title":  {
+                                                           "en":  "5. Output the digest",
+                                                           "ar":  "5. إخراج البصمة"
+                                                       },
+                                             "body":  {
+                                                          "en":  "The four state words are written in little-endian order, producing 16 bytes. Printed as hexadecimal, that is the familiar 32-character hash.",
+                                                          "ar":  "تُكتب كلمات الحالة الأربع بترتيب little-endian لتنتج 16 بايت. عند طباعتها سادس عشريًا نحصل على البصمة المألوفة المكوّنة من 32 حرفًا."
+                                                      }
+                                         }
+                                     ],
+                           "inputs":  [
+                                          {
+                                              "en":  "Any text or sequence of bytes, of any length.",
+                                              "ar":  "أي نص أو سلسلة بايتات، بأي طول."
+                                          },
+                                          {
+                                              "en":  "No secret key is involved.",
+                                              "ar":  "لا يوجد مفتاح سري في العملية."
+                                          }
+                                      ],
+                           "outputs":  [
+                                           {
+                                               "en":  "A fixed 128-bit digest.",
+                                               "ar":  "بصمة ثابتة طولها 128 بت."
+                                           },
+                                           {
+                                               "en":  "32 hexadecimal characters, for example 5d41402a…",
+                                               "ar":  "32 حرفًا سادس عشريًا، مثل 5d41402a…"
+                                           }
+                                       ],
+                           "example":  {
+                                           "en":  "The backend hashes \"hello\" to 5d41402abc4b2a76b9719d911017c592. Add a space and the digest becomes completely different.",
+                                           "ar":  "يحسب الخادم تجزئة \"hello\" فتكون 5d41402abc4b2a76b9719d911017c592. أضف مسافة واحدة وستتغير البصمة بالكامل."
+                                       },
+                           "warning":  {
+                                           "en":  "MD5 is a one-way hash function, not encryption. A digest cannot be decrypted to recover the original message. MD5 is broken for security: practical collisions exist, and its speed makes brute-force attacks cheap. Never use it for passwords, signatures, or certificates.",
+                                           "ar":  "MD5 دالة تجزئة أحادية الاتجاه وليست تشفيرًا. لا يمكن فك البصمة لاستعادة الرسالة الأصلية. وهي مكسورة أمنيًا لوجود تصادمات عملية، كما أن سرعتها تسهّل هجمات القوة الغاشمة. لا تستخدمها لكلمات المرور أو التوقيعات أو الشهادات."
+                                       },
+                           "realWorld":  {
+                                             "en":  "MD5 still appears in legacy checksums and non-security integrity checks. It is useful in teaching because its avalanche effect is easy to see.",
+                                             "ar":  "لا تزال MD5 تظهر في مجاميع التحقق القديمة وفحوص السلامة غير الأمنية. وهي مفيدة في التعليم لأن تأثير الانهيار فيها سهل الملاحظة."
+                                         },
+                           "limitations":  {
+                                               "en":  "Collision resistance is broken, the output is short by modern standards, and the algorithm is too fast to protect passwords.",
+                                               "ar":  "مقاومة التصادم مكسورة، والناتج قصير بالمقاييس الحديثة، والخوارزمية سريعة جدًا لحماية كلمات المرور."
+                                           },
+                           "formulas":  [
+                                            {
+                                                "ar":  "تضيف MD5 الحشو حتى يصبح طول الرسالة مكافئًا لـ 448 بت بترديد 512، ثم تلحق الطول الأصلي في حقل من 64 بت.",
+                                                "en":  "MD5 pads the message so its length is congruent to 448 modulo 512 bits, then appends the original length as a 64-bit value."
+                                            }
+                                        ],
+                           "advantages":  [
+                                              {
+                                                  "ar":  "ينتج بصمة حتمية مدمجة بطول 128 بت وبسرعة عالية؛ يفيد ذلك في فحوصات سلامة البيانات القديمة غير الأمنية، لا في الاستخدامات الأمنية.",
+                                                  "en":  "Produces a compact, deterministic 128-bit digest and is fast to compute; this is useful for legacy, non-security checksums, not for security."
+                                              }
+                                          ]
+                       },
+                       {
+                           "id":  "s-des",
+                           "name":  "S-DES",
+                           "category":  "encryption",
+                           "difficulty":  "intermediate",
+                           "quizId":  "sdes-basics",
+                           "tagline":  {
+                                           "en":  "A tiny block cipher that shows how DES works.",
+                                           "ar":  "تشفير كتل صغير يوضح كيفية عمل DES."
+                                       },
+                           "overview":  {
+                                            "en":  "Simplified DES (S-DES) is a teaching cipher with an 8-bit block and a 10-bit key. It uses two rounds, substitution boxes and bit permutations, so it shows the same building blocks as real DES without the complexity.",
+                                            "ar":  "S-DES (Simplified DES) تشفير تعليمي يستخدم كتلة من 8 بت ومفتاحًا من 10 بت. يعتمد على دورتين وصناديق استبدال وتبديلات بتات، فيعرض نفس مكوّنات DES الحقيقي دون تعقيده."
+                                        },
+                           "problem":  {
+                                           "en":  "How do you turn readable data into an unreadable block using a small key, and then recover it exactly? S-DES demonstrates the core idea of a symmetric block cipher.",
+                                           "ar":  "كيف تحوّل بيانات مقروءة إلى كتلة غير مفهومة باستخدام مفتاح صغير، ثم تستعيدها بدقة؟ يعرض S-DES الفكرة الأساسية لتشفير الكتل المتماثل."
+                                       },
+                           "howItWorks":  {
+                                              "en":  "The 10-bit key is permuted and shifted twice to produce two 8-bit round keys. The 8-bit plaintext goes through an initial permutation, two fK rounds separated by a swap, and a final inverse permutation.",
+                                              "ar":  "يُبدّل المفتاح ذو 10 بت ويُزاح مرتين لإنتاج مفتاحين للدورتين بطول 8 بت. يمر النص الأصلي ذو 8 بت عبر تبديل أولي، ثم دورتي fK بينهما تبديل نصفي، وأخيرًا تبديل عكسي نهائي."
+                                          },
+                           "steps":  [
+                                         {
+                                             "title":  {
+                                                           "en":  "1. Derive the round keys",
+                                                           "ar":  "1. اشتقاق مفاتيح الدورات"
+                                                       },
+                                             "body":  {
+                                                          "en":  "Apply P10 to the 10-bit key, split it into two 5-bit halves, rotate each half left by one, then apply P8 to get K1. Rotate twice more and apply P8 again to get K2.",
+                                                          "ar":  "طبّق P10 على المفتاح ذي 10 بت، وقسّمه إلى نصفين بطول 5 بت، وأدر كل نصف يسارًا مرة واحدة، ثم طبّق P8 للحصول على K1. أدر مرتين إضافيتين وطبّق P8 مرة أخرى للحصول على K2."
+                                                      }
+                                         },
+                                         {
+                                             "title":  {
+                                                           "en":  "2. Initial permutation",
+                                                           "ar":  "2. التبديل الأولي"
+                                                       },
+                                             "body":  {
+                                                          "en":  "The 8 plaintext bits are reordered by IP. This does not add security by itself; it mixes bit positions before the rounds.",
+                                                          "ar":  "تُعاد ترتيب بتات النص الثمانية بواسطة IP. هذا لا يضيف أمانًا بحد ذاته، لكنه يمزج مواضع البتات قبل الدورات."
+                                                      }
+                                         },
+                                         {
+                                             "title":  {
+                                                           "en":  "3. First fK round",
+                                                           "ar":  "3. دورة fK الأولى"
+                                                       },
+                                             "body":  {
+                                                          "en":  "The right half is expanded by E/P, XORed with K1, split into two 4-bit values, passed through S-boxes S0 and S1, combined by P4, then XORed with the left half.",
+                                                          "ar":  "يُوسّع النصف الأيمن بواسطة E/P، ويُجمع بـXOR مع K1، ويُقسّم إلى قيمتين بطول 4 بت، ويمر عبر صندوقي الاستبدال S0 وS1، ويُدمج بواسطة P4، ثم يُجمع بـXOR مع النصف الأيسر."
+                                                      }
+                                         },
+                                         {
+                                             "title":  {
+                                                           "en":  "4. Swap the halves",
+                                                           "ar":  "4. تبديل النصفين"
+                                                       },
+                                             "body":  {
+                                                          "en":  "The left and right halves are swapped so the second round operates on the other half.",
+                                                          "ar":  "يُبدّل النصفان الأيسر والأيمن حتى تعمل الدورة الثانية على النصف الآخر."
+                                                      }
+                                         },
+                                         {
+                                             "title":  {
+                                                           "en":  "5. Second fK round",
+                                                           "ar":  "5. دورة fK الثانية"
+                                                       },
+                                             "body":  {
+                                                          "en":  "The same structure is repeated with K2. Two rounds are enough to demonstrate diffusion, but far too few for real security.",
+                                                          "ar":  "تُكرّر نفس البنية باستخدام K2. تكفي دورتان لإظهار الانتشار، لكنهما غير كافيتين إطلاقًا لأمان حقيقي."
+                                                      }
+                                         },
+                                         {
+                                             "title":  {
+                                                           "en":  "6. Final permutation",
+                                                           "ar":  "6. التبديل النهائي"
+                                                       },
+                                             "body":  {
+                                                          "en":  "IP⁻¹ reverses the initial permutation. The result is the 8-bit ciphertext. Decryption runs the same steps with the round keys in reverse order.",
+                                                          "ar":  "يعكس IP⁻¹ التبديل الأولي. الناتج هو النص المشفر بطول 8 بت. يعيد فك التشفير نفس الخطوات مع عكس ترتيب مفاتيح الدورات."
+                                                      }
+                                         }
+                                     ],
+                           "inputs":  [
+                                          {
+                                              "en":  "Plaintext: exactly 8 bits, for example 10111101.",
+                                              "ar":  "النص الأصلي: 8 بتات بالضبط، مثل 10111101."
+                                          },
+                                          {
+                                              "en":  "Key: exactly 10 bits, for example 1010000010.",
+                                              "ar":  "المفتاح: 10 بتات بالضبط، مثل 1010000010."
+                                          }
+                                      ],
+                           "outputs":  [
+                                           {
+                                               "en":  "Ciphertext: exactly 8 bits.",
+                                               "ar":  "النص المشفر: 8 بتات بالضبط."
+                                           },
+                                           {
+                                               "en":  "Decryption with the same key restores the original 8 bits.",
+                                               "ar":  "يعيد فك التشفير بنفس المفتاح البتات الثمانية الأصلية."
+                                           }
+                                       ],
+                           "example":  {
+                                           "en":  "Encrypting 10111101 with key 1010000010 returns 01110101 from the backend.",
+                                           "ar":  "تشفير 10111101 بالمفتاح 1010000010 يعيد 01110101 من الخادم."
+                                       },
+                           "warning":  {
+                                           "en":  "S-DES is a teaching tool with a 10-bit key and an 8-bit block. It can be brute-forced instantly and must never protect real data. Modern systems use AES with 128-bit blocks and 128/256-bit keys.",
+                                           "ar":  "S-DES أداة تعليمية بمفتاح 10 بت وكتلة 8 بت. يمكن كسرها بالقوة الغاشمة فورًا ولا يجب أن تحمي بيانات حقيقية. تستخدم الأنظمة الحديثة AES بكتل 128 بت ومفاتيح 128 أو 256 بت."
+                                       },
+                           "realWorld":  {
+                                             "en":  "S-DES is used in classrooms to demonstrate key schedules, confusion and diffusion before students move to DES and AES.",
+                                             "ar":  "يُستخدم S-DES في الصفوف لشرح جداول المفاتيح والخلط والانتشار قبل الانتقال إلى DES وAES."
+                                         },
+                           "limitations":  {
+                                               "en":  "Tiny block and key sizes, only two rounds, and no authentication. It is not a replacement for AES in any real system.",
+                                               "ar":  "كتلة ومفتاح صغيران جدًا، ودورتان فقط، ولا يوجد تحقق من السلامة. ليس بديلًا عن AES في أي نظام حقيقي."
+                                           },
+                           "formulas":  [
+                                            {
+                                                "ar":  "في كل جولة من شبكة فايستل، يُوسّع النصف الأيمن ويُمزج بمفتاح الجولة ويُستبدل ثم يُجرى XOR مع النصف الأيسر.",
+                                                "en":  "For each Feistel round, the right half is expanded, mixed with a round key, substituted, and XORed with the left half."
+                                            }
+                                        ],
+                           "advantages":  [
+                                              {
+                                                  "ar":  "يجعل المفتاح والكتلة والبنية ذات الجولتين دراسة جدول المفاتيح وعمليات فايستل يدويًا أمرًا سهلًا.",
+                                                  "en":  "Its small key, block, and round structure make the key schedule and Feistel operations easy to demonstrate by hand."
+                                              }
+                                          ]
+                       },
+                       {
+                           "id":  "rsa",
+                           "name":  "RSA",
+                           "category":  "encryption",
+                           "difficulty":  "intermediate",
+                           "quizId":  "rsa-basics",
+                           "tagline":  {
+                                           "en":  "Public-key encryption built on prime numbers.",
+                                           "ar":  "تشفير بالمفتاح العام مبني على الأعداد الأولية."
+                                       },
+                           "overview":  {
+                                            "en":  "RSA is an asymmetric algorithm: one key encrypts and another decrypts. Its security depends on the difficulty of factoring the product of two large primes. CryptoLab uses a deliberately tiny, integer-only version so every step is visible.",
+                                            "ar":  "RSA خوارزمية غير متماثلة: مفتاح يشفر وآخر يفك التشفير. يعتمد أمانها على صعوبة تحليل حاصل ضرب عددين أوليين كبيرين. يستخدم CryptoLab نسخة صغيرة تعليمية تعمل على الأعداد الصحيحة فقط لتكون كل خطوة مرئية."
+                                        },
+                           "problem":  {
+                                           "en":  "Symmetric ciphers require both people to share a secret key first. RSA lets anyone encrypt with a public key while only the owner of the private key can decrypt.",
+                                           "ar":  "تشفير التماثل يتطلب أن يتشارك الطرفان مفتاحًا سريًا أولًا. يتيح RSA لأي شخص التشفير بالمفتاح العام بينما يفك التشفير فقط مالك المفتاح الخاص."
+                                       },
+                           "howItWorks":  {
+                                              "en":  "Choose two primes p and q. Compute n = p·q and φ(n) = (p−1)(q−1). Choose e coprime with φ, then find d such that e·d ≡ 1 (mod φ). Encryption is c = mᵉ mod n; decryption is m = cᵈ mod n.",
+                                              "ar":  "اختر عددين أوليين p وq. احسب n = p·q وφ(n) = (p−1)(q−1). اختر e أوليًا مع φ (coprime)، ثم أوجد d بحيث e·d ≡ 1 (mod φ). التشفير c = mᵉ mod n وفك التشفير m = cᵈ mod n."
+                                          },
+                           "steps":  [
+                                         {
+                                             "title":  {
+                                                           "en":  "1. Choose two primes",
+                                                           "ar":  "1. اختر عددين أوليين"
+                                                       },
+                                             "body":  {
+                                                          "en":  "Real RSA uses primes of hundreds of digits. The playground defaults to p = 53 and q = 59 so the arithmetic stays readable.",
+                                                          "ar":  "يستخدم RSA الحقيقي أعدادًا أولية بمئات الأرقام. يستخدم المختبر افتراضيًا p = 53 وq = 59 لتبقى الحسابات مفهومة."
+                                                      }
+                                         },
+                                         {
+                                             "title":  {
+                                                           "en":  "2. Build the modulus",
+                                                           "ar":  "2. بناء المعامل"
+                                                       },
+                                             "body":  {
+                                                          "en":  "n = p·q is part of both keys. With the defaults, n = 53 × 59 = 3127.",
+                                                          "ar":  "n = p·q جزء من المفتاحين. بالقيم الافتراضية n = 53 × 59 = 3127."
+                                                      }
+                                         },
+                                         {
+                                             "title":  {
+                                                           "en":  "3. Compute the totient",
+                                                           "ar":  "3. حساب دالة أويلر"
+                                                       },
+                                             "body":  {
+                                                          "en":  "φ(n) = (p−1)(q−1) = 52 × 58 = 3016. It is secret in real implementations because it reveals the primes.",
+                                                          "ar":  "φ(n) = (p−1)(q−1) = 52 × 58 = 3016. تبقى سرية في التطبيقات الحقيقية لأنها تكشف العددين الأوليين."
+                                                      }
+                                         },
+                                         {
+                                             "title":  {
+                                                           "en":  "4. Pick the public exponent",
+                                                           "ar":  "4. اختيار الأس العام"
+                                                       },
+                                             "body":  {
+                                                          "en":  "e must satisfy 1 \u003c e \u003c φ(n) and gcd(e, φ(n)) = 1. The default e = 3 works for these small primes.",
+                                                          "ar":  "يجب أن يحقق e الشرط 1 \u003c e \u003c φ(n) وأن يكون gcd(e, φ(n)) = 1. القيمة الافتراضية e = 3 مناسبة لهذه الأعداد الصغيرة."
+                                                      }
+                                         },
+                                         {
+                                             "title":  {
+                                                           "en":  "5. Compute the private exponent",
+                                                           "ar":  "5. حساب الأس الخاص"
+                                                       },
+                                             "body":  {
+                                                          "en":  "d is the modular inverse of e modulo φ(n). Here d = 2011, because 3 × 2011 = 6033 = 2 × 3016 + 1.",
+                                                          "ar":  "d هو المعكوس المعياري لـe بالنسبة إلى φ(n). هنا d = 2011 لأن 3 × 2011 = 6033 = 2 × 3016 + 1."
+                                                      }
+                                         },
+                                         {
+                                             "title":  {
+                                                           "en":  "6. Encrypt and decrypt",
+                                                           "ar":  "6. التشفير وفك التشفير"
+                                                       },
+                                             "body":  {
+                                                          "en":  "Encrypt m = 42: 42³ mod 3127 = 2167. Decrypt: 2167²⁰¹¹ mod 3127 = 42. Only someone with d can reverse the operation.",
+                                                          "ar":  "شفّر m = 42: 42³ mod 3127 = 2167. فك التشفير: 2167²⁰¹¹ mod 3127 = 42. فقط من يملك d يستطيع عكس العملية."
+                                                      }
+                                         }
+                                     ],
+                           "inputs":  [
+                                          {
+                                              "en":  "A non-negative integer message smaller than n.",
+                                              "ar":  "رسالة على شكل عدد صحيح غير سالب وأصغر من n."
+                                          },
+                                          {
+                                              "en":  "Optional primes p and q and public exponent e.",
+                                              "ar":  "أعداد أولية اختيارية p وq وأس عام e."
+                                          }
+                                      ],
+                           "outputs":  [
+                                           {
+                                               "en":  "Ciphertext as an integer.",
+                                               "ar":  "نص مشفر على شكل عدد صحيح."
+                                           },
+                                           {
+                                               "en":  "The public key {e, n} and, for decryption, the private key {d, n}.",
+                                               "ar":  "المفتاح العام {e, n}، وللفك المفتاح الخاص {d, n}."
+                                           }
+                                       ],
+                           "example":  {
+                                           "en":  "With p=53, q=59, e=3 and message 42, the backend returns ciphertext 2167 and private exponent 2011.",
+                                           "ar":  "باستخدام p=53 وq=59 وe=3 والرسالة 42، يعيد الخادم النص المشفر 2167 والأس الخاص 2011."
+                                       },
+                           "warning":  {
+                                           "en":  "This is textbook RSA with tiny numbers and no padding. Real RSA needs OAEP padding, primes of at least 2048 bits, and constant-time implementations. Never encrypt raw text or short guesses with plain RSA.",
+                                           "ar":  "هذا RSA كتابي بأعداد صغيرة ودون حشو. يحتاج RSA الحقيقي إلى حشو OAEP وأعداد أولية بطول 2048 بت على الأقل وتنفيذ ثابت الزمن. لا تشفّر نصًا خامًا أو تخمينات قصيرة بـRSA العادي أبدًا."
+                                       },
+                           "realWorld":  {
+                                             "en":  "RSA is used in TLS certificates and signatures, often together with symmetric encryption in hybrid schemes because it is slow for bulk data.",
+                                             "ar":  "يُستخدم RSA في شهادات TLS والتوقيعات، وغالبًا مع تشفير متماثل في أنظمة هجينة لأنه بطيء مع البيانات الكبيرة."
+                                         },
+                           "limitations":  {
+                                               "en":  "Plain RSA is deterministic and malleable. Small parameters are factorable, and the algorithm is unsuitable for large messages.",
+                                               "ar":  "RSA العادي حتمي وقابل للتعديل. يمكن تحليل المعاملات الصغيرة، والخوارزمية غير مناسبة للرسائل الكبيرة."
+                                           },
+                           "formulas":  [
+                                            {
+                                                "ar":  "n = p × q؛ و φ(n) = (p − 1)(q − 1)؛ والتشفير c = m^e mod n؛ وفك التشفير m = c^d mod n.",
+                                                "en":  "n = p × q; φ(n) = (p − 1)(q − 1); c = m^e mod n; m = c^d mod n."
+                                            }
+                                        ],
+                           "advantages":  [
+                                              {
+                                                  "ar":  "يمكن نشر المفتاح العام مع إبقاء المفتاح الخاص سريًا؛ ويدعم RSA التشفير والتوقيعات الرقمية عند استخدام الحشو والبروتوكولات المناسبة.",
+                                                  "en":  "A public key can be shared openly while the corresponding private key remains secret; RSA can support encryption and digital signatures when used with proper padding and protocols."
+                                              }
+                                          ]
+                       },
+                       {
+                           "id":  "diffie-hellman",
+                           "name":  "Diffie-Hellman",
+                           "category":  "key_exchange",
+                           "difficulty":  "intermediate",
+                           "quizId":  "dh-basics",
+                           "tagline":  {
+                                           "en":  "Agree on a secret key over a public channel.",
+                                           "ar":  "اتفق على مفتاح سري عبر قناة عامة."
+                                       },
+                           "overview":  {
+                                            "en":  "Diffie-Hellman is a key-exchange algorithm, not an encryption algorithm. Two people combine their private numbers with public values to arrive at the same shared secret, which they can then use with a symmetric cipher.",
+                                            "ar":  "Diffie-Hellman خوارزمية لتبادل المفاتيح وليست خوارزمية تشفير. يجمع شخصان أرقامهما الخاصة مع قيم عامة للوصول إلى نفس السر المشترك، ثم يستخدمانه مع تشفير متماثل."
+                                        },
+                           "problem":  {
+                                           "en":  "Two people need the same secret key, but every message between them can be read by an eavesdropper. They cannot send the key directly.",
+                                           "ar":  "يحتاج شخصان إلى نفس المفتاح السري، لكن كل رسالة بينهما قد يقرأها متنصت. لا يمكنهما إرسال المفتاح مباشرة."
+                                       },
+                           "howItWorks":  {
+                                              "en":  "Both sides agree on a prime p and a base g. Alice picks private a and publishes A = gᵃ mod p. Bob picks private b and publishes B = gᵇ mod p. Alice computes Bᵃ mod p, Bob computes Aᵇ mod p, and both get the same key.",
+                                              "ar":  "يتفق الطرفان على عدد أولي p وأساس g. تختار أليس قيمة خاصة a وتنشر A = gᵃ mod p. يختار بوب قيمة خاصة b وينشر B = gᵇ mod p. تحسب أليس Bᵃ mod p ويحسب بوب Aᵇ mod p، فيحصلان على نفس المفتاح."
+                                          },
+                           "steps":  [
+                                         {
+                                             "title":  {
+                                                           "en":  "1. Agree on public parameters",
+                                                           "ar":  "1. الاتفاق على القيم العامة"
+                                                       },
+                                             "body":  {
+                                                          "en":  "p and g are public. Real systems use very large primes and standardized groups; the example uses p = 23 and g = 5.",
+                                                          "ar":  "p وg قيمتان عامتان. تستخدم الأنظمة الحقيقية أعدادًا أولية كبيرة ومجموعات معيارية، بينما يستخدم المثال p = 23 وg = 5."
+                                                      }
+                                         },
+                                         {
+                                             "title":  {
+                                                           "en":  "2. Alice creates her public value",
+                                                           "ar":  "2. أليس تنشئ قيمتها العامة"
+                                                       },
+                                             "body":  {
+                                                          "en":  "Alice keeps a = 6 secret and publishes A = 5⁶ mod 23 = 8.",
+                                                          "ar":  "تحتفظ أليس بـa = 6 سرًا وتنشر A = 5⁶ mod 23 = 8."
+                                                      }
+                                         },
+                                         {
+                                             "title":  {
+                                                           "en":  "3. Bob creates his public value",
+                                                           "ar":  "3. بوب ينشئ قيمته العامة"
+                                                       },
+                                             "body":  {
+                                                          "en":  "Bob keeps b = 15 secret and publishes B = 5¹⁵ mod 23 = 19.",
+                                                          "ar":  "يحتفظ بوب بـb = 15 سرًا وينشر B = 5¹⁵ mod 23 = 19."
+                                                      }
+                                         },
+                                         {
+                                             "title":  {
+                                                           "en":  "4. Each derives the shared key",
+                                                           "ar":  "4. كل طرف يستنتج المفتاح المشترك"
+                                                       },
+                                             "body":  {
+                                                          "en":  "Alice computes K = Bᵃ mod p = 19⁶ mod 23 = 2. Bob computes K = Aᵇ mod p = 8¹⁵ mod 23 = 2. The eavesdropper sees p, g, A and B but not a or b.",
+                                                          "ar":  "تحسب أليس K = Bᵃ mod p = 19⁶ mod 23 = 2. ويحسب بوب K = Aᵇ mod p = 8¹⁵ mod 23 = 2. يرى المتنصت p وg وA وB لكنه لا يرى a أو b."
+                                                      }
+                                         },
+                                         {
+                                             "title":  {
+                                                           "en":  "5. Use the key",
+                                                           "ar":  "5. استخدام المفتاح"
+                                                       },
+                                             "body":  {
+                                                          "en":  "Both now hold the same 256-bit key in a real system. It is used with AES or another symmetric cipher. Diffie-Hellman itself does not encrypt anything.",
+                                                          "ar":  "يملك الطرفان الآن نفس المفتاح بطول 256 بت في النظام الحقيقي. يُستخدم مع AES أو غيره من التشفير المتماثل. Diffie-Hellman نفسه لا يشفّر شيئًا."
+                                                      }
+                                         }
+                                     ],
+                           "inputs":  [
+                                          {
+                                              "en":  "A prime p greater than 2.",
+                                              "ar":  "عدد أولي p أكبر من 2."
+                                          },
+                                          {
+                                              "en":  "A base g with 1 \u003c g \u003c p.",
+                                              "ar":  "أساس g بحيث 1 \u003c g \u003c p."
+                                          },
+                                          {
+                                              "en":  "Two private values greater than 0.",
+                                              "ar":  "قيمتان خاصتان أكبر من 0."
+                                          }
+                                      ],
+                           "outputs":  [
+                                           {
+                                               "en":  "Public values A and B.",
+                                               "ar":  "القيمتان العامتان A وB."
+                                           },
+                                           {
+                                               "en":  "The two derived shared keys and whether they match.",
+                                               "ar":  "المفتاحان المشتركان المستنتجان وما إذا كانا متطابقين."
+                                           }
+                                       ],
+                           "example":  {
+                                           "en":  "The backend simulation with p=23, g=5, a=6 and b=15 returns A=8, B=19 and shared key 2 on both sides.",
+                                           "ar":  "محاكاة الخادم باستخدام p=23 وg=5 وa=6 وb=15 تعيد A=8 وB=19 والمفتاح المشترك 2 على الجانبين."
+                                       },
+                           "warning":  {
+                                           "en":  "Diffie-Hellman without authentication is vulnerable to a man-in-the-middle attack. Real deployments must authenticate public values, for example with certificates in TLS. Use standardized elliptic-curve groups (ECDHE) rather than small primes.",
+                                           "ar":  "Diffie-Hellman بدون مصادقة عرضة لهجوم رجل في المنتصف. يجب أن تتحقق النشرات الحقيقية من القيم العامة، مثلًا بشهادات في TLS. استخدم مجموعات منحنيات بيضاوية معيارية (ECDHE) بدل الأعداد الأولية الصغيرة."
+                                       },
+                           "realWorld":  {
+                                             "en":  "ECDHE is used in TLS, SSH and Signal-style protocols to agree on a fresh session key for every connection.",
+                                             "ar":  "يُستخدم ECDHE في TLS وSSH وبروتوكولات على نمط Signal للاتفاق على مفتاح جلسة جديد لكل اتصال."
+                                         },
+                           "limitations":  {
+                                               "en":  "It provides no authentication by itself, does not encrypt messages, and requires large, well-chosen groups to resist discrete-logarithm attacks.",
+                                               "ar":  "لا توفر مصادقة بحد ذاتها، ولا تشفّر الرسائل، وتتطلب مجموعات كبيرة ومختارة جيدًا لمقاومة هجمات اللوغاريتم المتقطع."
+                                           },
+                           "formulas":  [
+                                            {
+                                                "ar":  "A = g^a mod p؛ و B = g^b mod p؛ والمفتاح المشترك K = B^a mod p = A^b mod p.",
+                                                "en":  "A = g^a mod p; B = g^b mod p; K = B^a mod p = A^b mod p."
+                                            }
+                                        ],
+                           "advantages":  [
+                                              {
+                                                  "ar":  "يمكن لطرفين اشتقاق السر نفسه عبر قناة عامة من دون إرسال السر؛ ويمكن للتبادلات المؤقتة الموثّقة توفير السرية الأمامية.",
+                                                  "en":  "Two parties can derive the same secret over a public channel without sending that secret; ephemeral authenticated exchanges can provide forward secrecy."
+                                              }
+                                          ]
+                       }
+                   ]
+}
