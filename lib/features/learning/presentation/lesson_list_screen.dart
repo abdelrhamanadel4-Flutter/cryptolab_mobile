@@ -103,6 +103,11 @@ class _LessonCard extends StatelessWidget {
     's-des': (Icons.lock_rounded, Color(0xFF0E7490)),
     'rsa': (Icons.vpn_key_rounded, Color(0xFF4338CA)),
     'diffie-hellman': (Icons.swap_horiz_rounded, Color(0xFF047857)),
+    'des': (Icons.lock_outline_rounded, Color(0xFF7C3AED)),
+    'sha-1': (Icons.fingerprint_rounded, Color(0xFFB45309)),
+    'vigenere': (Icons.text_fields_rounded, Color(0xFF0F766E)),
+    'dss': (Icons.draw_outlined, Color(0xFFBE123C)),
+    'pipeline': (Icons.account_tree_outlined, Color(0xFF4338CA)),
   };
 
   @override

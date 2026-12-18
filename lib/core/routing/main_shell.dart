@@ -5,7 +5,7 @@ import 'package:cryptolab_mobile/features/auth/presentation/profile_screen.dart'
 import 'package:cryptolab_mobile/features/chat/presentation/chat_list_screen.dart';
 import 'package:cryptolab_mobile/features/home/presentation/home_screen.dart';
 import 'package:cryptolab_mobile/features/learning/presentation/lesson_list_screen.dart';
-import 'package:cryptolab_mobile/features/crypto/presentation/cryptography_playground_screen.dart';
+import 'package:cryptolab_mobile/features/crypto/presentation/secure_data_lab_screen.dart';
 import 'package:cryptolab_mobile/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -70,7 +70,7 @@ class MainShell extends StatelessWidget {
     final pages = <Widget>[
       child is HomeScreen ? child : const HomeScreen(),
       const LessonListScreen(),
-      const CryptographyPlaygroundScreen(),
+      const SecureDataLabScreen(),
       authState.status == AuthStatus.authenticated
           ? const ChatListScreen()
           : AuthGateScreen(requireLogin: true, child: const ChatListScreen()),

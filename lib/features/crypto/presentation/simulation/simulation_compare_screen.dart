@@ -73,6 +73,55 @@ class _SimulationCompareScreenState extends State<SimulationCompareScreen> {
           'Without authentication, an attacker can perform a man-in-the-middle attack.',
       icon: Icons.swap_horiz_rounded,
     ),
+    _AlgorithmInfo(
+      id: 'des',
+      category: 'Symmetric block cipher',
+      purpose: 'Encrypts 64-bit blocks with a shared key.',
+      output: 'Ciphertext; CBC mode also uses an IV.',
+      useCase: 'Studying the 16-round Feistel structure and round keys.',
+      limitation: 'Its effective key is only 56 bits, so DES is obsolete.',
+      icon: Icons.lock_outline_rounded,
+    ),
+    _AlgorithmInfo(
+      id: 'vigenere',
+      category: 'Classical substitution cipher',
+      purpose: 'Shifts English letters using a repeating English-letter key.',
+      output:
+          'Ciphertext; punctuation and non-English characters stay unchanged.',
+      useCase: 'Learning key-based letter shifts and repeated key alignment.',
+      limitation: 'It is a classical cipher and is not secure for real data.',
+      icon: Icons.text_fields_rounded,
+    ),
+    _AlgorithmInfo(
+      id: 'sha-1',
+      category: 'Hash function',
+      purpose: 'Maps input data to a fixed 160-bit digest.',
+      output: 'A 40-character hexadecimal digest; it cannot be decrypted.',
+      useCase: 'Learning hashing and compatibility with old systems.',
+      limitation:
+          'Known collision attacks make it unsuitable for new security use.',
+      icon: Icons.fingerprint_rounded,
+    ),
+    _AlgorithmInfo(
+      id: 'dss',
+      category: 'Digital signature',
+      purpose: 'Signs with a private key and verifies with the public key.',
+      output: 'A signature and a valid/invalid verification result.',
+      useCase: 'Checking message origin and integrity.',
+      limitation:
+          'It does not encrypt or hide the message; demo parameters are tiny.',
+      icon: Icons.draw_outlined,
+    ),
+    _AlgorithmInfo(
+      id: 'pipeline',
+      category: 'Combined workflow',
+      purpose: 'Passes each algorithm stage output into the next stage.',
+      output: 'A final result plus inspectable intermediate stage outputs.',
+      useCase:
+          'Demonstrating workflows such as DES encryption followed by hashing.',
+      limitation: 'Each stage must use compatible inputs, keys, and encodings.',
+      icon: Icons.account_tree_outlined,
+    ),
   ];
 
   String _first = 's-des';
@@ -199,6 +248,11 @@ class _SimulationCompareScreenState extends State<SimulationCompareScreen> {
     'md5' => 'MD5',
     's-des' => 'S-DES',
     'rsa' => 'RSA',
-    _ => 'Diffie-Hellman',
+    'diffie-hellman' => 'Diffie-Hellman',
+    'des' => 'DES',
+    'vigenere' => 'Vigenere',
+    'sha-1' => 'SHA-1',
+    'dss' => 'DSS / DSA',
+    _ => 'Pipeline',
   };
 }

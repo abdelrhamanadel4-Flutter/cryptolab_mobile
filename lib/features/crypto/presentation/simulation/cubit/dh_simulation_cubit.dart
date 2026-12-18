@@ -20,6 +20,8 @@ class DhSimulationCubit extends Cubit<DhSimulationState> {
     int? p,
     int? q,
     int? e,
+    String? mode,
+    String? iv,
   }) async {
     emit(const DhSimulationState(status: DhSimulationStatus.loading));
     final response = await _simulate.invoke(
@@ -33,6 +35,8 @@ class DhSimulationCubit extends Cubit<DhSimulationState> {
       p: p,
       q: q,
       e: e,
+      mode: mode,
+      iv: iv,
     );
     response.when(
       success: (result) => emit(

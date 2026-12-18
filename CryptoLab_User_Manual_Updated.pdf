@@ -1,0 +1,112 @@
+%PDF-1.4
+%CryptoLab manual
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 7 0 R >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 8 0 R >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Length 3178 >>
+stream
+0.08 0.16 0.31 rg BT /F2 21 Tf 48 760 Td (CryptoLab User Manual) Tj ET
+0.31 0.38 0.48 rg BT /F1 9 Tf 48 741 Td (Student guide | Algorithms, pipelines, and file workflows) Tj ET
+0.22 0.42 0.78 RG 48 730 m 564 730 l S
+0.12 0.27 0.51 rg BT /F2 12 Tf 48 708 Td (What This Manual Covers) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 691 Td (CryptoLab is a student learning app for exploring cryptographic algorithms, viewing their steps,) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 679 Td (combining operations into pipelines, and encrypting or checking files.) Tj ET
+0.12 0.27 0.51 rg BT /F2 12 Tf 48 657 Td (Running the App) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 640 Td (Install Flutter and Android Studio, open the cryptolab_mobile project, and start an Android) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 628 Td (emulator or connect a phone.) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 613 Td (From a terminal in the project folder, run: flutter pub get) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 598 Td (Then run: flutter run) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 583 Td (Sign in when prompted. The crypto API defaults to https://cryptolab-backend.vercel.app. Firebase) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 571 Td (is used for account features and saved quiz progress.) Tj ET
+0.12 0.27 0.51 rg BT /F2 12 Tf 48 549 Td (Using Algorithms) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 532 Td (Open Playground from the bottom navigation and choose the Algorithms tab.) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 517 Td (Select an algorithm and operation: S-DES, DES, AES, RSA, MD5, SHA-1, SHA-256, DSS, or) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 505 Td (Diffie-Hellman.) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 490 Td (Edit the example input, key, or parameters as needed, then press Run and read the result.) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 475 Td (Open Simulations to move through backend explanations, inputs, outputs, and the animated flow for) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 463 Td (an algorithm.) Tj ET
+0.12 0.27 0.51 rg BT /F2 12 Tf 48 441 Td (Configure Pipeline) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 424 Td (Open Playground > Pipeline, enter the starting text, choose an algorithm and operation, set any) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 412 Td (required key or mode, then press Add stage.) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 397 Td (Add more stages in order. Use the delete button beside a stage to remove it, then press Run) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 385 Td (pipeline.) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 370 Td (Review the final output and input/output for each intermediate stage. The default example is) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 358 Td (DES-CBC encrypt followed by SHA-1 hash.) Tj ET
+0.12 0.27 0.51 rg BT /F2 12 Tf 48 336 Td (Remember) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 319 Td (Hashes create fingerprints and cannot be decrypted. Diffie-Hellman agrees on a shared secret; it) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 307 Td (does not encrypt messages by itself.) Tj ET
+0.75 0.78 0.83 RG 48 38 m 564 38 l S
+0.38 0.42 0.48 rg BT /F1 8 Tf 48 23 Td (CryptoLab | Educational use only) Tj ET
+0.38 0.42 0.48 rg BT /F1 8 Tf 540 23 Td (1) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Length 3345 >>
+stream
+0.08 0.16 0.31 rg BT /F2 21 Tf 48 760 Td (CryptoLab User Manual) Tj ET
+0.31 0.38 0.48 rg BT /F1 9 Tf 48 741 Td (Student guide | Algorithms, pipelines, and file workflows) Tj ET
+0.22 0.42 0.78 RG 48 730 m 564 730 l S
+0.12 0.27 0.51 rg BT /F2 12 Tf 48 708 Td (File Encryption) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 691 Td (Open Playground > Files and choose DES encrypt, Hybrid encrypt, or Authenticated encrypt.) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 676 Td (Choose a supported file. The picker includes TXT, PDF, common images, Office documents, and ZIP.) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 664 Td (Files are uploaded as bytes.) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 649 Td (For DES, enter the 16-character hexadecimal key and choose CBC or ECB where shown. Hybrid mode) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 637 Td (encrypts the file with DES and wraps a random DES session key using RSA.) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 622 Td (Press Encrypt and save file. The app downloads a .cryptolab package. Save the matching key) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 610 Td (separately. If a demo RSA key was generated, keep its private key outside the package.) Tj ET
+0.12 0.27 0.51 rg BT /F2 12 Tf 48 588 Td (File Decryption) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 571 Td (Choose DES decrypt, Hybrid decrypt, or Authenticated decrypt, then select the encrypted) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 559 Td (.cryptolab or JSON package.) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 544 Td (For DES, provide the same DES key. For hybrid mode, provide the matching RSA private key. For) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 532 Td (authenticated packages, select the matching mode and key.) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 517 Td (Press Decrypt, verify, and save original. Integrity is checked before the recovered file is saved) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 505 Td (with its original filename and extension when available.) Tj ET
+0.12 0.27 0.51 rg BT /F2 12 Tf 48 483 Td (Additional Algorithms) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 466 Td (AES is a symmetric block cipher with a 128-bit block size and 128-, 192-, or 256-bit keys. Its) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 454 Td (rounds use byte substitution, row shifting, column mixing, and round-key addition. Choose a) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 442 Td (supported mode and provide an IV for CBC.) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 427 Td (AES is available in Algorithms and Pipeline. The Files tab currently offers DES and RSA+DES) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 415 Td (hybrid file encryption.) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 400 Td (SHA-256 produces a 256-bit digest. DSS/DSA signs and verifies data: signatures help check) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 388 Td (authenticity and integrity, but do not hide the message.) Tj ET
+0.12 0.27 0.51 rg BT /F2 12 Tf 48 366 Td (Educational Security Note) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 349 Td (DES, S-DES, MD5, SHA-1, small RSA and Diffie-Hellman values, and demo signing parameters are for) Tj ET
+0.18 0.22 0.28 rg BT /F1 9 Tf 54 337 Td (learning only. Do not use them to protect real secrets.) Tj ET
+0.75 0.78 0.83 RG 48 38 m 564 38 l S
+0.38 0.42 0.48 rg BT /F1 8 Tf 48 23 Td (CryptoLab | Educational use only) Tj ET
+0.38 0.42 0.48 rg BT /F1 8 Tf 540 23 Td (2) Tj ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000027 00000 n 
+0000000076 00000 n 
+0000000139 00000 n 
+0000000275 00000 n 
+0000000411 00000 n 
+0000000481 00000 n 
+0000000556 00000 n 
+0000003785 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R /Info << /Title (CryptoLab User Manual) /Author (CryptoLab) >> >>
+startxref
+7181
+%%EOF
+

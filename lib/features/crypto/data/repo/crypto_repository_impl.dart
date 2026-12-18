@@ -63,6 +63,8 @@ class CryptoRepositoryImpl implements CryptoRepository {
     int? p,
     int? q,
     int? e,
+    String? mode,
+    String? iv,
   }) async {
     final result = await _remote.encrypt(
       CryptoRequestDto(
@@ -72,6 +74,8 @@ class CryptoRepositoryImpl implements CryptoRepository {
         p: p,
         q: q,
         e: e,
+        mode: mode,
+        iv: iv,
       ),
     );
     return result.when(
@@ -166,6 +170,8 @@ class CryptoRepositoryImpl implements CryptoRepository {
     int? p,
     int? q,
     int? e,
+    String? mode,
+    String? iv,
   }) async {
     final result = await _remote.simulate(
       SimulationRequestDto(
@@ -179,6 +185,8 @@ class CryptoRepositoryImpl implements CryptoRepository {
         p: p,
         q: q,
         e: e,
+        mode: mode,
+        iv: iv,
       ),
     );
     return result.when(

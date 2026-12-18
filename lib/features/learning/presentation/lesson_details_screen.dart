@@ -161,15 +161,16 @@ class _LessonDetailsScreenState extends State<LessonDetailsScreen> {
               tone: NoticeTone.warning,
             ),
             const SizedBox(height: 12),
-            OutlinedButton.icon(
-              onPressed: () => Navigator.pushNamed(
-                context,
-                Routes.quiz,
-                arguments: lesson.quizId,
+            if (lesson.quizId.isNotEmpty)
+              OutlinedButton.icon(
+                onPressed: () => Navigator.pushNamed(
+                  context,
+                  Routes.quiz,
+                  arguments: lesson.quizId,
+                ),
+                icon: const Icon(Icons.quiz_outlined),
+                label: Text(l10n.takeQuiz),
               ),
-              icon: const Icon(Icons.quiz_outlined),
-              label: Text(l10n.takeQuiz),
-            ),
             const SizedBox(height: 20),
             BlocBuilder<ProgressCubit, ProgressState>(
               builder: (context, state) {

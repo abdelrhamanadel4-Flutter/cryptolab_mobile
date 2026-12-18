@@ -29,6 +29,7 @@ import '../../features/quiz/presentation/quiz_list_screen.dart';
 import '../../features/quiz/presentation/quiz_screen.dart';
 import '../../features/progress/presentation/progress_dashboard_screen.dart';
 import 'main_shell.dart';
+import '../../features/crypto/presentation/secure_data_lab_screen.dart';
 
 class Routes {
   Routes._();
@@ -56,6 +57,7 @@ class Routes {
   static const String profile = '/profile';
   static const String editProfile = '/profile/edit';
   static const String community = '/community';
+  static const String secureDataLab = '/secure-data-lab';
 
   static Widget _buildLessonDetails(Object? arguments) {
     if (arguments is! Map<String, dynamic>) {
@@ -117,6 +119,7 @@ class Routes {
       main => const MainShell(requireLogin: false, child: HomeScreen()),
       learning => const LessonListScreen(),
       playground => _buildPlayground(settings.arguments),
+      secureDataLab => const SecureDataLabScreen(),
       chats => const AuthGateScreen(
         requireLogin: true,
         child: ChatListScreen(),

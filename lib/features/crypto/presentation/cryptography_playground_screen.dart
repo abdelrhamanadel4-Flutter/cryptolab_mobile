@@ -101,7 +101,11 @@ class _PlaygroundViewState extends State<_PlaygroundView> {
   void initState() {
     super.initState();
     _message = TextEditingController(text: widget.initialMessage ?? '');
-    _key = TextEditingController(text: widget.initialKey ?? '');
+    _key = TextEditingController(
+      text:
+          widget.initialKey ??
+          (widget.initialAlgorithm == 'vigenere' ? 'KEY' : ''),
+    );
     _algorithm = widget.initialAlgorithm;
     _operation = widget.initialOperation == 'decrypt'
         ? _Operation.decrypt
@@ -260,6 +264,7 @@ class _PlaygroundViewState extends State<_PlaygroundView> {
                 items: const [
                   DropdownMenuItem(value: 'md5', child: Text('MD5')),
                   DropdownMenuItem(value: 's-des', child: Text('S-DES')),
+                  DropdownMenuItem(value: 'vigenere', child: Text('Vigenere')),
                   DropdownMenuItem(value: 'rsa', child: Text('RSA')),
                   DropdownMenuItem(
                     value: 'diffie-hellman',
@@ -268,13 +273,20 @@ class _PlaygroundViewState extends State<_PlaygroundView> {
                 ],
                 onChanged: (value) {
                   if (value != null) {
-                    setState(() => _algorithm = value);
+                    setState(() {
+                      _algorithm = value;
+                      if (value == 'vigenere' && _key.text.isEmpty) {
+                        _key.text = 'KEY';
+                      }
+                    });
                     context.read<CryptoPlaygroundCubit>().clear();
                   }
                 },
               ),
               const SizedBox(height: 16),
-              if (_algorithm == 's-des' || _algorithm == 'rsa') ...[
+              if (_algorithm == 's-des' ||
+                  _algorithm == 'vigenere' ||
+                  _algorithm == 'rsa') ...[
                 SegmentedButton<_Operation>(
                   segments: [
                     ButtonSegment(
@@ -353,6 +365,7 @@ class _PlaygroundViewState extends State<_PlaygroundView> {
 
   Widget _buildMessageInputs(BuildContext context, AppLocalizations l10n) {
     final isSdes = _algorithm == 's-des';
+    final isVigenere = _algorithm == 'vigenere';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -383,6 +396,21 @@ class _PlaygroundViewState extends State<_PlaygroundView> {
             controller: _key,
             label: 'S-DES key (10-bit binary)',
             validator: (value) => AppValidators.binary(value, 10, l10n),
+          ),
+        ],
+        if (isVigenere) ...[
+          const SizedBox(height: 12),
+          CustomTextFormField(
+            controller: _key,
+            label: 'Vigenere key (English letters only)',
+            validator: (value) =>
+                value != null && RegExp(r'^[A-Za-z]+$').hasMatch(value.trim())
+                ? null
+                : 'Use English letters only, with no spaces or symbols.',
+          ),
+          const SizedBox(height: 6),
+          const Text(
+            'Only English letters are shifted. Spaces and other characters stay unchanged.',
           ),
         ],
         if (_algorithm == 'rsa') ...[
@@ -488,6 +516,12 @@ class _PlaygroundViewState extends State<_PlaygroundView> {
         message:
             'S-DES uses an 8-bit block and a 10-bit key. It is not secure for real data.',
         tone: NoticeTone.danger,
+      ),
+      'vigenere' => const SecurityNotice(
+        title: 'Classical cipher',
+        message:
+            'Vigenere is for learning letter shifts and is not secure for real data.',
+        tone: NoticeTone.warning,
       ),
       'rsa' => SecurityNotice(
         title: 'Educational only',

@@ -24,6 +24,8 @@ abstract class CryptoRepository {
     int? p,
     int? q,
     int? e,
+    String? mode,
+    String? iv,
   });
 
   Future<ApiResult<CryptoResult>> decrypt({
@@ -53,6 +55,8 @@ abstract class CryptoRepository {
     int? p,
     int? q,
     int? e,
+    String? mode,
+    String? iv,
   });
   Future<ApiResult<TextCryptoResult>> encryptText({
     required String message,

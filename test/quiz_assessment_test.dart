@@ -4,12 +4,15 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('Quiz catalog and scoring', () {
-    test('contains the four lesson quizzes with valid answer indexes', () {
+    test('contains lesson quizzes with valid answer indexes', () {
       expect(QuizCatalog.all.map((quiz) => quiz.id).toSet(), {
         'md5-basics',
         'sdes-basics',
         'rsa-basics',
         'dh-basics',
+        'des-basics',
+        'sha-1-basics',
+        'dss-basics',
       });
       for (final quiz in QuizCatalog.all) {
         expect(quiz.questions.length, greaterThanOrEqualTo(4));

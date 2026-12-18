@@ -131,7 +131,7 @@
   "inProgress": "قيد التقدم",
   "notStarted": "لم يبدأ",
   "dailyTip": "هل تعلم؟",
-  "dailyTipBody": "MD5 وS-DES أدوات تعليمية. الأنظمة الحقيقية تستخدم SHA-256 وAES.",
+  "dailyTipBody": "MD5 وSHA-1 والتشفير الكلاسيكي أدوات تعليمية. استخدم تشفيرًا حديثًا موثقًا لحماية البيانات الحقيقية.",
   "exploreAlgorithms": "استكشف الخوارزميات",
   "viewProgress": "عرض التقدم",
   "learnTitle": "التعلّم",

@@ -8,6 +8,7 @@ import '../../../../../core/networking/api_result.dart';
 import '../../mappers/lesson_mapper.dart';
 import '../../models/lesson_dto.dart';
 import '../../../domain/entities/lesson_catalog.dart';
+import '../../extended_lesson_content.dart';
 
 abstract class LessonLocalDataSource {
   Future<ApiResult<LessonCatalog>> getCatalog();
@@ -26,7 +27,11 @@ class LessonLocalDataSourceImpl implements LessonLocalDataSource {
       final raw = await rootBundle.loadString(_assetPath);
       final json = jsonDecode(raw) as Map<String, dynamic>;
       final dto = LessonCatalogDto.fromJson(json);
-      final catalog = dto.toEntity();
+      final originalCatalog = dto.toEntity();
+      final catalog = LessonCatalog(
+        note: originalCatalog.note,
+        algorithms: [...originalCatalog.algorithms, ...extendedLessons],
+      );
       _cache = catalog;
       return ApiResult.success(catalog);
     } catch (error) {

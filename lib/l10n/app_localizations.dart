@@ -719,7 +719,7 @@ abstract class AppLocalizations {
   /// No description provided for @dailyTipBody.
   ///
   /// In en, this message translates to:
-  /// **'MD5 and S-DES are teaching tools. Real systems use SHA-256 and AES.'**
+  /// **'MD5, SHA-1, and classical ciphers are teaching tools. Use modern authenticated cryptography for real data.'**
   String get dailyTipBody;
 
   /// No description provided for @exploreAlgorithms.

@@ -1,7 +1,7 @@
 {
     "note":  {
                  "en":  "These lessons are educational. The CryptoLab API performs the real operations; the app never re-implements the algorithms.",
-                 "ar":  "هذه الدروس تعليمية. تنفّذ واجهة CryptoLab العمليات الحقيقية، ولا يعيد التطبيق تنفيذ الخوارزميات."
+                 "ar":  "Ù‡Ø°Ù‡ Ø§Ù„Ø¯Ø±ÙˆØ³ ØªØ¹Ù„ÙŠÙ…ÙŠØ©. ØªÙ†ÙÙ‘Ø° ÙˆØ§Ø¬Ù‡Ø© CryptoLab Ø§Ù„Ø¹Ù…Ù„ÙŠØ§Øª Ø§Ù„Ø­Ù‚ÙŠÙ‚ÙŠØ©ØŒ ÙˆÙ„Ø§ ÙŠØ¹ÙŠØ¯ Ø§Ù„ØªØ·Ø¨ÙŠÙ‚ ØªÙ†ÙÙŠØ° Ø§Ù„Ø®ÙˆØ§Ø±Ø²Ù…ÙŠØ§Øª."
              },
     "algorithms":  [
                        {
@@ -12,117 +12,117 @@
                            "quizId":  "md5-basics",
                            "tagline":  {
                                            "en":  "A fast 128-bit fingerprint for data.",
-                                           "ar":  "بصمة سريعة 128 بت للبيانات."
+                                           "ar":  "Ø¨ØµÙ…Ø© Ø³Ø±ÙŠØ¹Ø© 128 Ø¨Øª Ù„Ù„Ø¨ÙŠØ§Ù†Ø§Øª."
                                        },
                            "overview":  {
                                             "en":  "MD5 (Message Digest 5) takes any input and produces a fixed 128-bit digest, usually written as 32 hexadecimal characters. The same input always gives the same digest, but changing one character changes almost the whole output.",
-                                            "ar":  "تأخذ خوارزمية MD5 (Message Digest 5) أي مدخل وتنتج بصمة ثابتة طولها 128 بت، تُكتب عادة كـ32 حرفًا سادس عشريًا. يعطي نفس المدخل دائمًا نفس البصمة، لكن تغيير حرف واحد يغيّر معظم الناتج."
+                                            "ar":  "ØªØ£Ø®Ø° Ø®ÙˆØ§Ø±Ø²Ù…ÙŠØ© MD5 (Message Digest 5) Ø£ÙŠ Ù…Ø¯Ø®Ù„ ÙˆØªÙ†ØªØ¬ Ø¨ØµÙ…Ø© Ø«Ø§Ø¨ØªØ© Ø·ÙˆÙ„Ù‡Ø§ 128 Ø¨ØªØŒ ØªÙÙƒØªØ¨ Ø¹Ø§Ø¯Ø© ÙƒÙ€32 Ø­Ø±ÙÙ‹Ø§ Ø³Ø§Ø¯Ø³ Ø¹Ø´Ø±ÙŠÙ‹Ø§. ÙŠØ¹Ø·ÙŠ Ù†ÙØ³ Ø§Ù„Ù…Ø¯Ø®Ù„ Ø¯Ø§Ø¦Ù…Ù‹Ø§ Ù†ÙØ³ Ø§Ù„Ø¨ØµÙ…Ø©ØŒ Ù„ÙƒÙ† ØªØºÙŠÙŠØ± Ø­Ø±Ù ÙˆØ§Ø­Ø¯ ÙŠØºÙŠÙ‘Ø± Ù…Ø¹Ø¸Ù… Ø§Ù„Ù†Ø§ØªØ¬."
                                         },
                            "problem":  {
                                            "en":  "How can you check that a file or message did not change without storing the whole file? A hash acts like a small fingerprint: if the data changes, the fingerprint changes too.",
-                                           "ar":  "كيف تتحقق من أن ملفًا أو رسالة لم تتغير دون تخزين الملف كاملًا؟ تعمل التجزئة كبصمة صغيرة: إذا تغيّرت البيانات تغيّرت البصمة أيضًا."
+                                           "ar":  "ÙƒÙŠÙ ØªØªØ­Ù‚Ù‚ Ù…Ù† Ø£Ù† Ù…Ù„ÙÙ‹Ø§ Ø£Ùˆ Ø±Ø³Ø§Ù„Ø© Ù„Ù… ØªØªØºÙŠØ± Ø¯ÙˆÙ† ØªØ®Ø²ÙŠÙ† Ø§Ù„Ù…Ù„Ù ÙƒØ§Ù…Ù„Ù‹Ø§ØŸ ØªØ¹Ù…Ù„ Ø§Ù„ØªØ¬Ø²Ø¦Ø© ÙƒØ¨ØµÙ…Ø© ØµØºÙŠØ±Ø©: Ø¥Ø°Ø§ ØªØºÙŠÙ‘Ø±Øª Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª ØªØºÙŠÙ‘Ø±Øª Ø§Ù„Ø¨ØµÙ…Ø© Ø£ÙŠØ¶Ù‹Ø§."
                                        },
                            "howItWorks":  {
                                               "en":  "MD5 pads the message so its length fits a 512-bit block boundary, then processes each block through 64 rounds of addition, rotation and nonlinear functions. It keeps four 32-bit state words and outputs their final value.",
-                                              "ar":  "تُضيف MD5 حشوًا للرسالة حتى يتوافق طولها مع حدود كتل 512 بت، ثم تعالج كل كتلة عبر 64 دورة من الجمع والدوران والدوال غير الخطية. تحتفظ بأربع كلمات حالة بطول 32 بت وتخرج قيمتها النهائية."
+                                              "ar":  "ØªÙØ¶ÙŠÙ MD5 Ø­Ø´ÙˆÙ‹Ø§ Ù„Ù„Ø±Ø³Ø§Ù„Ø© Ø­ØªÙ‰ ÙŠØªÙˆØ§ÙÙ‚ Ø·ÙˆÙ„Ù‡Ø§ Ù…Ø¹ Ø­Ø¯ÙˆØ¯ ÙƒØªÙ„ 512 Ø¨ØªØŒ Ø«Ù… ØªØ¹Ø§Ù„Ø¬ ÙƒÙ„ ÙƒØªÙ„Ø© Ø¹Ø¨Ø± 64 Ø¯ÙˆØ±Ø© Ù…Ù† Ø§Ù„Ø¬Ù…Ø¹ ÙˆØ§Ù„Ø¯ÙˆØ±Ø§Ù† ÙˆØ§Ù„Ø¯ÙˆØ§Ù„ ØºÙŠØ± Ø§Ù„Ø®Ø·ÙŠØ©. ØªØ­ØªÙØ¸ Ø¨Ø£Ø±Ø¨Ø¹ ÙƒÙ„Ù…Ø§Øª Ø­Ø§Ù„Ø© Ø¨Ø·ÙˆÙ„ 32 Ø¨Øª ÙˆØªØ®Ø±Ø¬ Ù‚ÙŠÙ…ØªÙ‡Ø§ Ø§Ù„Ù†Ù‡Ø§Ø¦ÙŠØ©."
                                           },
                            "steps":  [
                                          {
                                              "title":  {
                                                            "en":  "1. Encode the input",
-                                                           "ar":  "1. ترميز المدخل"
+                                                           "ar":  "1. ØªØ±Ù…ÙŠØ² Ø§Ù„Ù…Ø¯Ø®Ù„"
                                                        },
                                              "body":  {
                                                           "en":  "The text is converted to bytes using UTF-8. Every later step works on those bytes, not on characters.",
-                                                          "ar":  "يُحوّل النص إلى بايتات باستخدام UTF-8. كل الخطوات التالية تعمل على البايتات وليس على الحروف."
+                                                          "ar":  "ÙŠÙØ­ÙˆÙ‘Ù„ Ø§Ù„Ù†Øµ Ø¥Ù„Ù‰ Ø¨Ø§ÙŠØªØ§Øª Ø¨Ø§Ø³ØªØ®Ø¯Ø§Ù… UTF-8. ÙƒÙ„ Ø§Ù„Ø®Ø·ÙˆØ§Øª Ø§Ù„ØªØ§Ù„ÙŠØ© ØªØ¹Ù…Ù„ Ø¹Ù„Ù‰ Ø§Ù„Ø¨Ø§ÙŠØªØ§Øª ÙˆÙ„ÙŠØ³ Ø¹Ù„Ù‰ Ø§Ù„Ø­Ø±ÙˆÙ."
                                                       }
                                          },
                                          {
                                              "title":  {
                                                            "en":  "2. Pad the message",
-                                                           "ar":  "2. حشو الرسالة"
+                                                           "ar":  "2. Ø­Ø´Ùˆ Ø§Ù„Ø±Ø³Ø§Ù„Ø©"
                                                        },
                                              "body":  {
                                                           "en":  "A single 1 bit is appended, followed by zeros until the length is 64 bits short of a multiple of 512. The original bit length is then appended as a 64-bit value.",
-                                                          "ar":  "تُضاف بتة واحدة قيمتها 1، ثم أصفار حتى يصبح الطول أقل بـ64 بت من مضاعف 512. بعد ذلك يُضاف الطول الأصلي بالبتات كقيمة 64 بت."
+                                                          "ar":  "ØªÙØ¶Ø§Ù Ø¨ØªØ© ÙˆØ§Ø­Ø¯Ø© Ù‚ÙŠÙ…ØªÙ‡Ø§ 1ØŒ Ø«Ù… Ø£ØµÙØ§Ø± Ø­ØªÙ‰ ÙŠØµØ¨Ø­ Ø§Ù„Ø·ÙˆÙ„ Ø£Ù‚Ù„ Ø¨Ù€64 Ø¨Øª Ù…Ù† Ù…Ø¶Ø§Ø¹Ù 512. Ø¨Ø¹Ø¯ Ø°Ù„Ùƒ ÙŠÙØ¶Ø§Ù Ø§Ù„Ø·ÙˆÙ„ Ø§Ù„Ø£ØµÙ„ÙŠ Ø¨Ø§Ù„Ø¨ØªØ§Øª ÙƒÙ‚ÙŠÙ…Ø© 64 Ø¨Øª."
                                                       }
                                          },
                                          {
                                              "title":  {
                                                            "en":  "3. Initialize the state",
-                                                           "ar":  "3. تهيئة الحالة"
+                                                           "ar":  "3. ØªÙ‡ÙŠØ¦Ø© Ø§Ù„Ø­Ø§Ù„Ø©"
                                                        },
                                              "body":  {
                                                           "en":  "Four fixed 32-bit words are loaded: A = 67452301, B = efcdab89, C = 98badcfe, D = 10325476.",
-                                                          "ar":  "تُحمّل أربع كلمات ثابتة بطول 32 بت: A = 67452301 و B = efcdab89 و C = 98badcfe و D = 10325476."
+                                                          "ar":  "ØªÙØ­Ù…Ù‘Ù„ Ø£Ø±Ø¨Ø¹ ÙƒÙ„Ù…Ø§Øª Ø«Ø§Ø¨ØªØ© Ø¨Ø·ÙˆÙ„ 32 Ø¨Øª: A = 67452301 Ùˆ B = efcdab89 Ùˆ C = 98badcfe Ùˆ D = 10325476."
                                                       }
                                          },
                                          {
                                              "title":  {
                                                            "en":  "4. Run 64 rounds per block",
-                                                           "ar":  "4. تنفيذ 64 دورة لكل كتلة"
+                                                           "ar":  "4. ØªÙ†ÙÙŠØ° 64 Ø¯ÙˆØ±Ø© Ù„ÙƒÙ„ ÙƒØªÙ„Ø©"
                                                        },
                                              "body":  {
                                                           "en":  "Each 512-bit block is split into sixteen 32-bit words. The rounds mix those words with the state using four nonlinear functions, modular addition and left rotations.",
-                                                          "ar":  "تُقسّم كل كتلة 512 بت إلى ست عشرة كلمة بطول 32 بت. تمزج الدورات هذه الكلمات مع الحالة باستخدام أربع دوال غير خطية وجمع معياري ودورانات يسارية."
+                                                          "ar":  "ØªÙÙ‚Ø³Ù‘Ù… ÙƒÙ„ ÙƒØªÙ„Ø© 512 Ø¨Øª Ø¥Ù„Ù‰ Ø³Øª Ø¹Ø´Ø±Ø© ÙƒÙ„Ù…Ø© Ø¨Ø·ÙˆÙ„ 32 Ø¨Øª. ØªÙ…Ø²Ø¬ Ø§Ù„Ø¯ÙˆØ±Ø§Øª Ù‡Ø°Ù‡ Ø§Ù„ÙƒÙ„Ù…Ø§Øª Ù…Ø¹ Ø§Ù„Ø­Ø§Ù„Ø© Ø¨Ø§Ø³ØªØ®Ø¯Ø§Ù… Ø£Ø±Ø¨Ø¹ Ø¯ÙˆØ§Ù„ ØºÙŠØ± Ø®Ø·ÙŠØ© ÙˆØ¬Ù…Ø¹ Ù…Ø¹ÙŠØ§Ø±ÙŠ ÙˆØ¯ÙˆØ±Ø§Ù†Ø§Øª ÙŠØ³Ø§Ø±ÙŠØ©."
                                                       }
                                          },
                                          {
                                              "title":  {
                                                            "en":  "5. Output the digest",
-                                                           "ar":  "5. إخراج البصمة"
+                                                           "ar":  "5. Ø¥Ø®Ø±Ø§Ø¬ Ø§Ù„Ø¨ØµÙ…Ø©"
                                                        },
                                              "body":  {
                                                           "en":  "The four state words are written in little-endian order, producing 16 bytes. Printed as hexadecimal, that is the familiar 32-character hash.",
-                                                          "ar":  "تُكتب كلمات الحالة الأربع بترتيب little-endian لتنتج 16 بايت. عند طباعتها سادس عشريًا نحصل على البصمة المألوفة المكوّنة من 32 حرفًا."
+                                                          "ar":  "ØªÙÙƒØªØ¨ ÙƒÙ„Ù…Ø§Øª Ø§Ù„Ø­Ø§Ù„Ø© Ø§Ù„Ø£Ø±Ø¨Ø¹ Ø¨ØªØ±ØªÙŠØ¨ little-endian Ù„ØªÙ†ØªØ¬ 16 Ø¨Ø§ÙŠØª. Ø¹Ù†Ø¯ Ø·Ø¨Ø§Ø¹ØªÙ‡Ø§ Ø³Ø§Ø¯Ø³ Ø¹Ø´Ø±ÙŠÙ‹Ø§ Ù†Ø­ØµÙ„ Ø¹Ù„Ù‰ Ø§Ù„Ø¨ØµÙ…Ø© Ø§Ù„Ù…Ø£Ù„ÙˆÙØ© Ø§Ù„Ù…ÙƒÙˆÙ‘Ù†Ø© Ù…Ù† 32 Ø­Ø±ÙÙ‹Ø§."
                                                       }
                                          }
                                      ],
                            "inputs":  [
                                           {
                                               "en":  "Any text or sequence of bytes, of any length.",
-                                              "ar":  "أي نص أو سلسلة بايتات، بأي طول."
+                                              "ar":  "Ø£ÙŠ Ù†Øµ Ø£Ùˆ Ø³Ù„Ø³Ù„Ø© Ø¨Ø§ÙŠØªØ§ØªØŒ Ø¨Ø£ÙŠ Ø·ÙˆÙ„."
                                           },
                                           {
                                               "en":  "No secret key is involved.",
-                                              "ar":  "لا يوجد مفتاح سري في العملية."
+                                              "ar":  "Ù„Ø§ ÙŠÙˆØ¬Ø¯ Ù…ÙØªØ§Ø­ Ø³Ø±ÙŠ ÙÙŠ Ø§Ù„Ø¹Ù…Ù„ÙŠØ©."
                                           }
                                       ],
                            "outputs":  [
                                            {
                                                "en":  "A fixed 128-bit digest.",
-                                               "ar":  "بصمة ثابتة طولها 128 بت."
+                                               "ar":  "Ø¨ØµÙ…Ø© Ø«Ø§Ø¨ØªØ© Ø·ÙˆÙ„Ù‡Ø§ 128 Ø¨Øª."
                                            },
                                            {
-                                               "en":  "32 hexadecimal characters, for example 5d41402a…",
-                                               "ar":  "32 حرفًا سادس عشريًا، مثل 5d41402a…"
+                                               "en":  "32 hexadecimal characters, for example 5d41402aâ€¦",
+                                               "ar":  "32 Ø­Ø±ÙÙ‹Ø§ Ø³Ø§Ø¯Ø³ Ø¹Ø´Ø±ÙŠÙ‹Ø§ØŒ Ù…Ø«Ù„ 5d41402aâ€¦"
                                            }
                                        ],
                            "example":  {
                                            "en":  "The backend hashes \"hello\" to 5d41402abc4b2a76b9719d911017c592. Add a space and the digest becomes completely different.",
-                                           "ar":  "يحسب الخادم تجزئة \"hello\" فتكون 5d41402abc4b2a76b9719d911017c592. أضف مسافة واحدة وستتغير البصمة بالكامل."
+                                           "ar":  "ÙŠØ­Ø³Ø¨ Ø§Ù„Ø®Ø§Ø¯Ù… ØªØ¬Ø²Ø¦Ø© \"hello\" ÙØªÙƒÙˆÙ† 5d41402abc4b2a76b9719d911017c592. Ø£Ø¶Ù Ù…Ø³Ø§ÙØ© ÙˆØ§Ø­Ø¯Ø© ÙˆØ³ØªØªØºÙŠØ± Ø§Ù„Ø¨ØµÙ…Ø© Ø¨Ø§Ù„ÙƒØ§Ù…Ù„."
                                        },
                            "warning":  {
                                            "en":  "MD5 is a one-way hash function, not encryption. A digest cannot be decrypted to recover the original message. MD5 is broken for security: practical collisions exist, and its speed makes brute-force attacks cheap. Never use it for passwords, signatures, or certificates.",
-                                           "ar":  "MD5 دالة تجزئة أحادية الاتجاه وليست تشفيرًا. لا يمكن فك البصمة لاستعادة الرسالة الأصلية. وهي مكسورة أمنيًا لوجود تصادمات عملية، كما أن سرعتها تسهّل هجمات القوة الغاشمة. لا تستخدمها لكلمات المرور أو التوقيعات أو الشهادات."
+                                           "ar":  "MD5 Ø¯Ø§Ù„Ø© ØªØ¬Ø²Ø¦Ø© Ø£Ø­Ø§Ø¯ÙŠØ© Ø§Ù„Ø§ØªØ¬Ø§Ù‡ ÙˆÙ„ÙŠØ³Øª ØªØ´ÙÙŠØ±Ù‹Ø§. Ù„Ø§ ÙŠÙ…ÙƒÙ† ÙÙƒ Ø§Ù„Ø¨ØµÙ…Ø© Ù„Ø§Ø³ØªØ¹Ø§Ø¯Ø© Ø§Ù„Ø±Ø³Ø§Ù„Ø© Ø§Ù„Ø£ØµÙ„ÙŠØ©. ÙˆÙ‡ÙŠ Ù…ÙƒØ³ÙˆØ±Ø© Ø£Ù…Ù†ÙŠÙ‹Ø§ Ù„ÙˆØ¬ÙˆØ¯ ØªØµØ§Ø¯Ù…Ø§Øª Ø¹Ù…Ù„ÙŠØ©ØŒ ÙƒÙ…Ø§ Ø£Ù† Ø³Ø±Ø¹ØªÙ‡Ø§ ØªØ³Ù‡Ù‘Ù„ Ù‡Ø¬Ù…Ø§Øª Ø§Ù„Ù‚ÙˆØ© Ø§Ù„ØºØ§Ø´Ù…Ø©. Ù„Ø§ ØªØ³ØªØ®Ø¯Ù…Ù‡Ø§ Ù„ÙƒÙ„Ù…Ø§Øª Ø§Ù„Ù…Ø±ÙˆØ± Ø£Ùˆ Ø§Ù„ØªÙˆÙ‚ÙŠØ¹Ø§Øª Ø£Ùˆ Ø§Ù„Ø´Ù‡Ø§Ø¯Ø§Øª."
                                        },
                            "realWorld":  {
                                              "en":  "MD5 still appears in legacy checksums and non-security integrity checks. It is useful in teaching because its avalanche effect is easy to see.",
-                                             "ar":  "لا تزال MD5 تظهر في مجاميع التحقق القديمة وفحوص السلامة غير الأمنية. وهي مفيدة في التعليم لأن تأثير الانهيار فيها سهل الملاحظة."
+                                             "ar":  "Ù„Ø§ ØªØ²Ø§Ù„ MD5 ØªØ¸Ù‡Ø± ÙÙŠ Ù…Ø¬Ø§Ù…ÙŠØ¹ Ø§Ù„ØªØ­Ù‚Ù‚ Ø§Ù„Ù‚Ø¯ÙŠÙ…Ø© ÙˆÙØ­ÙˆØµ Ø§Ù„Ø³Ù„Ø§Ù…Ø© ØºÙŠØ± Ø§Ù„Ø£Ù…Ù†ÙŠØ©. ÙˆÙ‡ÙŠ Ù…ÙÙŠØ¯Ø© ÙÙŠ Ø§Ù„ØªØ¹Ù„ÙŠÙ… Ù„Ø£Ù† ØªØ£Ø«ÙŠØ± Ø§Ù„Ø§Ù†Ù‡ÙŠØ§Ø± ÙÙŠÙ‡Ø§ Ø³Ù‡Ù„ Ø§Ù„Ù…Ù„Ø§Ø­Ø¸Ø©."
                                          },
                            "limitations":  {
                                                "en":  "Collision resistance is broken, the output is short by modern standards, and the algorithm is too fast to protect passwords.",
-                                               "ar":  "مقاومة التصادم مكسورة، والناتج قصير بالمقاييس الحديثة، والخوارزمية سريعة جدًا لحماية كلمات المرور."
+                                               "ar":  "Ù…Ù‚Ø§ÙˆÙ…Ø© Ø§Ù„ØªØµØ§Ø¯Ù… Ù…ÙƒØ³ÙˆØ±Ø©ØŒ ÙˆØ§Ù„Ù†Ø§ØªØ¬ Ù‚ØµÙŠØ± Ø¨Ø§Ù„Ù…Ù‚Ø§ÙŠÙŠØ³ Ø§Ù„Ø­Ø¯ÙŠØ«Ø©ØŒ ÙˆØ§Ù„Ø®ÙˆØ§Ø±Ø²Ù…ÙŠØ© Ø³Ø±ÙŠØ¹Ø© Ø¬Ø¯Ù‹Ø§ Ù„Ø­Ù…Ø§ÙŠØ© ÙƒÙ„Ù…Ø§Øª Ø§Ù„Ù…Ø±ÙˆØ±."
                                            },
                            "formulas":  [
                                             {
-                                                "ar":  "تضيف MD5 الحشو حتى يصبح طول الرسالة مكافئًا لـ 448 بت بترديد 512، ثم تلحق الطول الأصلي في حقل من 64 بت.",
+                                                "ar":  "ØªØ¶ÙŠÙ MD5 Ø§Ù„Ø­Ø´Ùˆ Ø­ØªÙ‰ ÙŠØµØ¨Ø­ Ø·ÙˆÙ„ Ø§Ù„Ø±Ø³Ø§Ù„Ø© Ù…ÙƒØ§ÙØ¦Ù‹Ø§ Ù„Ù€ 448 Ø¨Øª Ø¨ØªØ±Ø¯ÙŠØ¯ 512ØŒ Ø«Ù… ØªÙ„Ø­Ù‚ Ø§Ù„Ø·ÙˆÙ„ Ø§Ù„Ø£ØµÙ„ÙŠ ÙÙŠ Ø­Ù‚Ù„ Ù…Ù† 64 Ø¨Øª.",
                                                 "en":  "MD5 pads the message so its length is congruent to 448 modulo 512 bits, then appends the original length as a 64-bit value."
                                             }
                                         ],
                            "advantages":  [
                                               {
-                                                  "ar":  "ينتج بصمة حتمية مدمجة بطول 128 بت وبسرعة عالية؛ يفيد ذلك في فحوصات سلامة البيانات القديمة غير الأمنية، لا في الاستخدامات الأمنية.",
+                                                  "ar":  "ÙŠÙ†ØªØ¬ Ø¨ØµÙ…Ø© Ø­ØªÙ…ÙŠØ© Ù…Ø¯Ù…Ø¬Ø© Ø¨Ø·ÙˆÙ„ 128 Ø¨Øª ÙˆØ¨Ø³Ø±Ø¹Ø© Ø¹Ø§Ù„ÙŠØ©Ø› ÙŠÙÙŠØ¯ Ø°Ù„Ùƒ ÙÙŠ ÙØ­ÙˆØµØ§Øª Ø³Ù„Ø§Ù…Ø© Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ù‚Ø¯ÙŠÙ…Ø© ØºÙŠØ± Ø§Ù„Ø£Ù…Ù†ÙŠØ©ØŒ Ù„Ø§ ÙÙŠ Ø§Ù„Ø§Ø³ØªØ®Ø¯Ø§Ù…Ø§Øª Ø§Ù„Ø£Ù…Ù†ÙŠØ©.",
                                                   "en":  "Produces a compact, deterministic 128-bit digest and is fast to compute; this is useful for legacy, non-security checksums, not for security."
                                               }
                                           ]
@@ -135,127 +135,127 @@
                            "quizId":  "sdes-basics",
                            "tagline":  {
                                            "en":  "A tiny block cipher that shows how DES works.",
-                                           "ar":  "تشفير كتل صغير يوضح كيفية عمل DES."
+                                           "ar":  "ØªØ´ÙÙŠØ± ÙƒØªÙ„ ØµØºÙŠØ± ÙŠÙˆØ¶Ø­ ÙƒÙŠÙÙŠØ© Ø¹Ù…Ù„ DES."
                                        },
                            "overview":  {
                                             "en":  "Simplified DES (S-DES) is a teaching cipher with an 8-bit block and a 10-bit key. It uses two rounds, substitution boxes and bit permutations, so it shows the same building blocks as real DES without the complexity.",
-                                            "ar":  "S-DES (Simplified DES) تشفير تعليمي يستخدم كتلة من 8 بت ومفتاحًا من 10 بت. يعتمد على دورتين وصناديق استبدال وتبديلات بتات، فيعرض نفس مكوّنات DES الحقيقي دون تعقيده."
+                                            "ar":  "S-DES (Simplified DES) ØªØ´ÙÙŠØ± ØªØ¹Ù„ÙŠÙ…ÙŠ ÙŠØ³ØªØ®Ø¯Ù… ÙƒØªÙ„Ø© Ù…Ù† 8 Ø¨Øª ÙˆÙ…ÙØªØ§Ø­Ù‹Ø§ Ù…Ù† 10 Ø¨Øª. ÙŠØ¹ØªÙ…Ø¯ Ø¹Ù„Ù‰ Ø¯ÙˆØ±ØªÙŠÙ† ÙˆØµÙ†Ø§Ø¯ÙŠÙ‚ Ø§Ø³ØªØ¨Ø¯Ø§Ù„ ÙˆØªØ¨Ø¯ÙŠÙ„Ø§Øª Ø¨ØªØ§ØªØŒ ÙÙŠØ¹Ø±Ø¶ Ù†ÙØ³ Ù…ÙƒÙˆÙ‘Ù†Ø§Øª DES Ø§Ù„Ø­Ù‚ÙŠÙ‚ÙŠ Ø¯ÙˆÙ† ØªØ¹Ù‚ÙŠØ¯Ù‡."
                                         },
                            "problem":  {
                                            "en":  "How do you turn readable data into an unreadable block using a small key, and then recover it exactly? S-DES demonstrates the core idea of a symmetric block cipher.",
-                                           "ar":  "كيف تحوّل بيانات مقروءة إلى كتلة غير مفهومة باستخدام مفتاح صغير، ثم تستعيدها بدقة؟ يعرض S-DES الفكرة الأساسية لتشفير الكتل المتماثل."
+                                           "ar":  "ÙƒÙŠÙ ØªØ­ÙˆÙ‘Ù„ Ø¨ÙŠØ§Ù†Ø§Øª Ù…Ù‚Ø±ÙˆØ¡Ø© Ø¥Ù„Ù‰ ÙƒØªÙ„Ø© ØºÙŠØ± Ù…ÙÙ‡ÙˆÙ…Ø© Ø¨Ø§Ø³ØªØ®Ø¯Ø§Ù… Ù…ÙØªØ§Ø­ ØµØºÙŠØ±ØŒ Ø«Ù… ØªØ³ØªØ¹ÙŠØ¯Ù‡Ø§ Ø¨Ø¯Ù‚Ø©ØŸ ÙŠØ¹Ø±Ø¶ S-DES Ø§Ù„ÙÙƒØ±Ø© Ø§Ù„Ø£Ø³Ø§Ø³ÙŠØ© Ù„ØªØ´ÙÙŠØ± Ø§Ù„ÙƒØªÙ„ Ø§Ù„Ù…ØªÙ…Ø§Ø«Ù„."
                                        },
                            "howItWorks":  {
                                               "en":  "The 10-bit key is permuted and shifted twice to produce two 8-bit round keys. The 8-bit plaintext goes through an initial permutation, two fK rounds separated by a swap, and a final inverse permutation.",
-                                              "ar":  "يُبدّل المفتاح ذو 10 بت ويُزاح مرتين لإنتاج مفتاحين للدورتين بطول 8 بت. يمر النص الأصلي ذو 8 بت عبر تبديل أولي، ثم دورتي fK بينهما تبديل نصفي، وأخيرًا تبديل عكسي نهائي."
+                                              "ar":  "ÙŠÙØ¨Ø¯Ù‘Ù„ Ø§Ù„Ù…ÙØªØ§Ø­ Ø°Ùˆ 10 Ø¨Øª ÙˆÙŠÙØ²Ø§Ø­ Ù…Ø±ØªÙŠÙ† Ù„Ø¥Ù†ØªØ§Ø¬ Ù…ÙØªØ§Ø­ÙŠÙ† Ù„Ù„Ø¯ÙˆØ±ØªÙŠÙ† Ø¨Ø·ÙˆÙ„ 8 Ø¨Øª. ÙŠÙ…Ø± Ø§Ù„Ù†Øµ Ø§Ù„Ø£ØµÙ„ÙŠ Ø°Ùˆ 8 Ø¨Øª Ø¹Ø¨Ø± ØªØ¨Ø¯ÙŠÙ„ Ø£ÙˆÙ„ÙŠØŒ Ø«Ù… Ø¯ÙˆØ±ØªÙŠ fK Ø¨ÙŠÙ†Ù‡Ù…Ø§ ØªØ¨Ø¯ÙŠÙ„ Ù†ØµÙÙŠØŒ ÙˆØ£Ø®ÙŠØ±Ù‹Ø§ ØªØ¨Ø¯ÙŠÙ„ Ø¹ÙƒØ³ÙŠ Ù†Ù‡Ø§Ø¦ÙŠ."
                                           },
                            "steps":  [
                                          {
                                              "title":  {
                                                            "en":  "1. Derive the round keys",
-                                                           "ar":  "1. اشتقاق مفاتيح الدورات"
+                                                           "ar":  "1. Ø§Ø´ØªÙ‚Ø§Ù‚ Ù…ÙØ§ØªÙŠØ­ Ø§Ù„Ø¯ÙˆØ±Ø§Øª"
                                                        },
                                              "body":  {
                                                           "en":  "Apply P10 to the 10-bit key, split it into two 5-bit halves, rotate each half left by one, then apply P8 to get K1. Rotate twice more and apply P8 again to get K2.",
-                                                          "ar":  "طبّق P10 على المفتاح ذي 10 بت، وقسّمه إلى نصفين بطول 5 بت، وأدر كل نصف يسارًا مرة واحدة، ثم طبّق P8 للحصول على K1. أدر مرتين إضافيتين وطبّق P8 مرة أخرى للحصول على K2."
+                                                          "ar":  "Ø·Ø¨Ù‘Ù‚ P10 Ø¹Ù„Ù‰ Ø§Ù„Ù…ÙØªØ§Ø­ Ø°ÙŠ 10 Ø¨ØªØŒ ÙˆÙ‚Ø³Ù‘Ù…Ù‡ Ø¥Ù„Ù‰ Ù†ØµÙÙŠÙ† Ø¨Ø·ÙˆÙ„ 5 Ø¨ØªØŒ ÙˆØ£Ø¯Ø± ÙƒÙ„ Ù†ØµÙ ÙŠØ³Ø§Ø±Ù‹Ø§ Ù…Ø±Ø© ÙˆØ§Ø­Ø¯Ø©ØŒ Ø«Ù… Ø·Ø¨Ù‘Ù‚ P8 Ù„Ù„Ø­ØµÙˆÙ„ Ø¹Ù„Ù‰ K1. Ø£Ø¯Ø± Ù…Ø±ØªÙŠÙ† Ø¥Ø¶Ø§ÙÙŠØªÙŠÙ† ÙˆØ·Ø¨Ù‘Ù‚ P8 Ù…Ø±Ø© Ø£Ø®Ø±Ù‰ Ù„Ù„Ø­ØµÙˆÙ„ Ø¹Ù„Ù‰ K2."
                                                       }
                                          },
                                          {
                                              "title":  {
                                                            "en":  "2. Initial permutation",
-                                                           "ar":  "2. التبديل الأولي"
+                                                           "ar":  "2. Ø§Ù„ØªØ¨Ø¯ÙŠÙ„ Ø§Ù„Ø£ÙˆÙ„ÙŠ"
                                                        },
                                              "body":  {
                                                           "en":  "The 8 plaintext bits are reordered by IP. This does not add security by itself; it mixes bit positions before the rounds.",
-                                                          "ar":  "تُعاد ترتيب بتات النص الثمانية بواسطة IP. هذا لا يضيف أمانًا بحد ذاته، لكنه يمزج مواضع البتات قبل الدورات."
+                                                          "ar":  "ØªÙØ¹Ø§Ø¯ ØªØ±ØªÙŠØ¨ Ø¨ØªØ§Øª Ø§Ù„Ù†Øµ Ø§Ù„Ø«Ù…Ø§Ù†ÙŠØ© Ø¨ÙˆØ§Ø³Ø·Ø© IP. Ù‡Ø°Ø§ Ù„Ø§ ÙŠØ¶ÙŠÙ Ø£Ù…Ø§Ù†Ù‹Ø§ Ø¨Ø­Ø¯ Ø°Ø§ØªÙ‡ØŒ Ù„ÙƒÙ†Ù‡ ÙŠÙ…Ø²Ø¬ Ù…ÙˆØ§Ø¶Ø¹ Ø§Ù„Ø¨ØªØ§Øª Ù‚Ø¨Ù„ Ø§Ù„Ø¯ÙˆØ±Ø§Øª."
                                                       }
                                          },
                                          {
                                              "title":  {
                                                            "en":  "3. First fK round",
-                                                           "ar":  "3. دورة fK الأولى"
+                                                           "ar":  "3. Ø¯ÙˆØ±Ø© fK Ø§Ù„Ø£ÙˆÙ„Ù‰"
                                                        },
                                              "body":  {
                                                           "en":  "The right half is expanded by E/P, XORed with K1, split into two 4-bit values, passed through S-boxes S0 and S1, combined by P4, then XORed with the left half.",
-                                                          "ar":  "يُوسّع النصف الأيمن بواسطة E/P، ويُجمع بـXOR مع K1، ويُقسّم إلى قيمتين بطول 4 بت، ويمر عبر صندوقي الاستبدال S0 وS1، ويُدمج بواسطة P4، ثم يُجمع بـXOR مع النصف الأيسر."
+                                                          "ar":  "ÙŠÙÙˆØ³Ù‘Ø¹ Ø§Ù„Ù†ØµÙ Ø§Ù„Ø£ÙŠÙ…Ù† Ø¨ÙˆØ§Ø³Ø·Ø© E/PØŒ ÙˆÙŠÙØ¬Ù…Ø¹ Ø¨Ù€XOR Ù…Ø¹ K1ØŒ ÙˆÙŠÙÙ‚Ø³Ù‘Ù… Ø¥Ù„Ù‰ Ù‚ÙŠÙ…ØªÙŠÙ† Ø¨Ø·ÙˆÙ„ 4 Ø¨ØªØŒ ÙˆÙŠÙ…Ø± Ø¹Ø¨Ø± ØµÙ†Ø¯ÙˆÙ‚ÙŠ Ø§Ù„Ø§Ø³ØªØ¨Ø¯Ø§Ù„ S0 ÙˆS1ØŒ ÙˆÙŠÙØ¯Ù…Ø¬ Ø¨ÙˆØ§Ø³Ø·Ø© P4ØŒ Ø«Ù… ÙŠÙØ¬Ù…Ø¹ Ø¨Ù€XOR Ù…Ø¹ Ø§Ù„Ù†ØµÙ Ø§Ù„Ø£ÙŠØ³Ø±."
                                                       }
                                          },
                                          {
                                              "title":  {
                                                            "en":  "4. Swap the halves",
-                                                           "ar":  "4. تبديل النصفين"
+                                                           "ar":  "4. ØªØ¨Ø¯ÙŠÙ„ Ø§Ù„Ù†ØµÙÙŠÙ†"
                                                        },
                                              "body":  {
                                                           "en":  "The left and right halves are swapped so the second round operates on the other half.",
-                                                          "ar":  "يُبدّل النصفان الأيسر والأيمن حتى تعمل الدورة الثانية على النصف الآخر."
+                                                          "ar":  "ÙŠÙØ¨Ø¯Ù‘Ù„ Ø§Ù„Ù†ØµÙØ§Ù† Ø§Ù„Ø£ÙŠØ³Ø± ÙˆØ§Ù„Ø£ÙŠÙ…Ù† Ø­ØªÙ‰ ØªØ¹Ù…Ù„ Ø§Ù„Ø¯ÙˆØ±Ø© Ø§Ù„Ø«Ø§Ù†ÙŠØ© Ø¹Ù„Ù‰ Ø§Ù„Ù†ØµÙ Ø§Ù„Ø¢Ø®Ø±."
                                                       }
                                          },
                                          {
                                              "title":  {
                                                            "en":  "5. Second fK round",
-                                                           "ar":  "5. دورة fK الثانية"
+                                                           "ar":  "5. Ø¯ÙˆØ±Ø© fK Ø§Ù„Ø«Ø§Ù†ÙŠØ©"
                                                        },
                                              "body":  {
                                                           "en":  "The same structure is repeated with K2. Two rounds are enough to demonstrate diffusion, but far too few for real security.",
-                                                          "ar":  "تُكرّر نفس البنية باستخدام K2. تكفي دورتان لإظهار الانتشار، لكنهما غير كافيتين إطلاقًا لأمان حقيقي."
+                                                          "ar":  "ØªÙÙƒØ±Ù‘Ø± Ù†ÙØ³ Ø§Ù„Ø¨Ù†ÙŠØ© Ø¨Ø§Ø³ØªØ®Ø¯Ø§Ù… K2. ØªÙƒÙÙŠ Ø¯ÙˆØ±ØªØ§Ù† Ù„Ø¥Ø¸Ù‡Ø§Ø± Ø§Ù„Ø§Ù†ØªØ´Ø§Ø±ØŒ Ù„ÙƒÙ†Ù‡Ù…Ø§ ØºÙŠØ± ÙƒØ§ÙÙŠØªÙŠÙ† Ø¥Ø·Ù„Ø§Ù‚Ù‹Ø§ Ù„Ø£Ù…Ø§Ù† Ø­Ù‚ÙŠÙ‚ÙŠ."
                                                       }
                                          },
                                          {
                                              "title":  {
                                                            "en":  "6. Final permutation",
-                                                           "ar":  "6. التبديل النهائي"
+                                                           "ar":  "6. Ø§Ù„ØªØ¨Ø¯ÙŠÙ„ Ø§Ù„Ù†Ù‡Ø§Ø¦ÙŠ"
                                                        },
                                              "body":  {
-                                                          "en":  "IP⁻¹ reverses the initial permutation. The result is the 8-bit ciphertext. Decryption runs the same steps with the round keys in reverse order.",
-                                                          "ar":  "يعكس IP⁻¹ التبديل الأولي. الناتج هو النص المشفر بطول 8 بت. يعيد فك التشفير نفس الخطوات مع عكس ترتيب مفاتيح الدورات."
+                                                          "en":  "IPâ»Â¹ reverses the initial permutation. The result is the 8-bit ciphertext. Decryption runs the same steps with the round keys in reverse order.",
+                                                          "ar":  "ÙŠØ¹ÙƒØ³ IPâ»Â¹ Ø§Ù„ØªØ¨Ø¯ÙŠÙ„ Ø§Ù„Ø£ÙˆÙ„ÙŠ. Ø§Ù„Ù†Ø§ØªØ¬ Ù‡Ùˆ Ø§Ù„Ù†Øµ Ø§Ù„Ù…Ø´ÙØ± Ø¨Ø·ÙˆÙ„ 8 Ø¨Øª. ÙŠØ¹ÙŠØ¯ ÙÙƒ Ø§Ù„ØªØ´ÙÙŠØ± Ù†ÙØ³ Ø§Ù„Ø®Ø·ÙˆØ§Øª Ù…Ø¹ Ø¹ÙƒØ³ ØªØ±ØªÙŠØ¨ Ù…ÙØ§ØªÙŠØ­ Ø§Ù„Ø¯ÙˆØ±Ø§Øª."
                                                       }
                                          }
                                      ],
                            "inputs":  [
                                           {
                                               "en":  "Plaintext: exactly 8 bits, for example 10111101.",
-                                              "ar":  "النص الأصلي: 8 بتات بالضبط، مثل 10111101."
+                                              "ar":  "Ø§Ù„Ù†Øµ Ø§Ù„Ø£ØµÙ„ÙŠ: 8 Ø¨ØªØ§Øª Ø¨Ø§Ù„Ø¶Ø¨Ø·ØŒ Ù…Ø«Ù„ 10111101."
                                           },
                                           {
                                               "en":  "Key: exactly 10 bits, for example 1010000010.",
-                                              "ar":  "المفتاح: 10 بتات بالضبط، مثل 1010000010."
+                                              "ar":  "Ø§Ù„Ù…ÙØªØ§Ø­: 10 Ø¨ØªØ§Øª Ø¨Ø§Ù„Ø¶Ø¨Ø·ØŒ Ù…Ø«Ù„ 1010000010."
                                           }
                                       ],
                            "outputs":  [
                                            {
                                                "en":  "Ciphertext: exactly 8 bits.",
-                                               "ar":  "النص المشفر: 8 بتات بالضبط."
+                                               "ar":  "Ø§Ù„Ù†Øµ Ø§Ù„Ù…Ø´ÙØ±: 8 Ø¨ØªØ§Øª Ø¨Ø§Ù„Ø¶Ø¨Ø·."
                                            },
                                            {
                                                "en":  "Decryption with the same key restores the original 8 bits.",
-                                               "ar":  "يعيد فك التشفير بنفس المفتاح البتات الثمانية الأصلية."
+                                               "ar":  "ÙŠØ¹ÙŠØ¯ ÙÙƒ Ø§Ù„ØªØ´ÙÙŠØ± Ø¨Ù†ÙØ³ Ø§Ù„Ù…ÙØªØ§Ø­ Ø§Ù„Ø¨ØªØ§Øª Ø§Ù„Ø«Ù…Ø§Ù†ÙŠØ© Ø§Ù„Ø£ØµÙ„ÙŠØ©."
                                            }
                                        ],
                            "example":  {
                                            "en":  "Encrypting 10111101 with key 1010000010 returns 01110101 from the backend.",
-                                           "ar":  "تشفير 10111101 بالمفتاح 1010000010 يعيد 01110101 من الخادم."
+                                           "ar":  "ØªØ´ÙÙŠØ± 10111101 Ø¨Ø§Ù„Ù…ÙØªØ§Ø­ 1010000010 ÙŠØ¹ÙŠØ¯ 01110101 Ù…Ù† Ø§Ù„Ø®Ø§Ø¯Ù…."
                                        },
                            "warning":  {
-                                           "en":  "S-DES is a teaching tool with a 10-bit key and an 8-bit block. It can be brute-forced instantly and must never protect real data. Modern systems use AES with 128-bit blocks and 128/256-bit keys.",
-                                           "ar":  "S-DES أداة تعليمية بمفتاح 10 بت وكتلة 8 بت. يمكن كسرها بالقوة الغاشمة فورًا ولا يجب أن تحمي بيانات حقيقية. تستخدم الأنظمة الحديثة AES بكتل 128 بت ومفاتيح 128 أو 256 بت."
+                                           "en":  "S-DES is a teaching tool with a 10-bit key and an 8-bit block. It can be brute-forced instantly and must never protect real data. Modern systems use properly reviewed encryption with secure key sizes.",
+                                           "ar":  "S-DES Ø£Ø¯Ø§Ø© ØªØ¹Ù„ÙŠÙ…ÙŠØ© Ø¨Ù…ÙØªØ§Ø­ 10 Ø¨Øª ÙˆÙƒØªÙ„Ø© 8 Ø¨Øª. ÙŠÙ…ÙƒÙ† ÙƒØ³Ø±Ù‡Ø§ Ø¨Ø§Ù„Ù‚ÙˆØ© Ø§Ù„ØºØ§Ø´Ù…Ø© ÙÙˆØ±Ù‹Ø§ ÙˆÙ„Ø§ ÙŠØ¬Ø¨ Ø£Ù† ØªØ­Ù…ÙŠ Ø¨ÙŠØ§Ù†Ø§Øª Ø­Ù‚ÙŠÙ‚ÙŠØ©. ØªØ³ØªØ®Ø¯Ù… Ø§Ù„Ø£Ù†Ø¸Ù…Ø© Ø§Ù„Ø­Ø¯ÙŠØ«Ø© a modern symmetric cipher Ø¨ÙƒØªÙ„ 128 Ø¨Øª ÙˆÙ…ÙØ§ØªÙŠØ­ 128 Ø£Ùˆ 256 Ø¨Øª."
                                        },
                            "realWorld":  {
-                                             "en":  "S-DES is used in classrooms to demonstrate key schedules, confusion and diffusion before students move to DES and AES.",
-                                             "ar":  "يُستخدم S-DES في الصفوف لشرح جداول المفاتيح والخلط والانتشار قبل الانتقال إلى DES وAES."
+                                             "en":  "S-DES is used in classrooms to demonstrate key schedules, confusion and diffusion before students study stronger modern ciphers.",
+                                             "ar":  "ÙŠÙØ³ØªØ®Ø¯Ù… S-DES ÙÙŠ Ø§Ù„ØµÙÙˆÙ Ù„Ø´Ø±Ø­ Ø¬Ø¯Ø§ÙˆÙ„ Ø§Ù„Ù…ÙØ§ØªÙŠØ­ ÙˆØ§Ù„Ø®Ù„Ø· ÙˆØ§Ù„Ø§Ù†ØªØ´Ø§Ø± Ù‚Ø¨Ù„ Ø§Ù„Ø§Ù†ØªÙ‚Ø§Ù„ Ø¥Ù„Ù‰ DES Ùˆa modern symmetric cipher."
                                          },
                            "limitations":  {
-                                               "en":  "Tiny block and key sizes, only two rounds, and no authentication. It is not a replacement for AES in any real system.",
-                                               "ar":  "كتلة ومفتاح صغيران جدًا، ودورتان فقط، ولا يوجد تحقق من السلامة. ليس بديلًا عن AES في أي نظام حقيقي."
+                                               "en":  "Tiny block and key sizes, only two rounds, and no authentication. It must never be used to protect real data.",
+                                               "ar":  "ÙƒØªÙ„Ø© ÙˆÙ…ÙØªØ§Ø­ ØµØºÙŠØ±Ø§Ù† Ø¬Ø¯Ù‹Ø§ØŒ ÙˆØ¯ÙˆØ±ØªØ§Ù† ÙÙ‚Ø·ØŒ ÙˆÙ„Ø§ ÙŠÙˆØ¬Ø¯ ØªØ­Ù‚Ù‚ Ù…Ù† Ø§Ù„Ø³Ù„Ø§Ù…Ø©. Ù„ÙŠØ³ Ø¨Ø¯ÙŠÙ„Ù‹Ø§ Ø¹Ù† a modern symmetric cipher ÙÙŠ Ø£ÙŠ Ù†Ø¸Ø§Ù… Ø­Ù‚ÙŠÙ‚ÙŠ."
                                            },
                            "formulas":  [
                                             {
-                                                "ar":  "في كل جولة من شبكة فايستل، يُوسّع النصف الأيمن ويُمزج بمفتاح الجولة ويُستبدل ثم يُجرى XOR مع النصف الأيسر.",
+                                                "ar":  "ÙÙŠ ÙƒÙ„ Ø¬ÙˆÙ„Ø© Ù…Ù† Ø´Ø¨ÙƒØ© ÙØ§ÙŠØ³ØªÙ„ØŒ ÙŠÙÙˆØ³Ù‘Ø¹ Ø§Ù„Ù†ØµÙ Ø§Ù„Ø£ÙŠÙ…Ù† ÙˆÙŠÙÙ…Ø²Ø¬ Ø¨Ù…ÙØªØ§Ø­ Ø§Ù„Ø¬ÙˆÙ„Ø© ÙˆÙŠÙØ³ØªØ¨Ø¯Ù„ Ø«Ù… ÙŠÙØ¬Ø±Ù‰ XOR Ù…Ø¹ Ø§Ù„Ù†ØµÙ Ø§Ù„Ø£ÙŠØ³Ø±.",
                                                 "en":  "For each Feistel round, the right half is expanded, mixed with a round key, substituted, and XORed with the left half."
                                             }
                                         ],
                            "advantages":  [
                                               {
-                                                  "ar":  "يجعل المفتاح والكتلة والبنية ذات الجولتين دراسة جدول المفاتيح وعمليات فايستل يدويًا أمرًا سهلًا.",
+                                                  "ar":  "ÙŠØ¬Ø¹Ù„ Ø§Ù„Ù…ÙØªØ§Ø­ ÙˆØ§Ù„ÙƒØªÙ„Ø© ÙˆØ§Ù„Ø¨Ù†ÙŠØ© Ø°Ø§Øª Ø§Ù„Ø¬ÙˆÙ„ØªÙŠÙ† Ø¯Ø±Ø§Ø³Ø© Ø¬Ø¯ÙˆÙ„ Ø§Ù„Ù…ÙØ§ØªÙŠØ­ ÙˆØ¹Ù…Ù„ÙŠØ§Øª ÙØ§ÙŠØ³ØªÙ„ ÙŠØ¯ÙˆÙŠÙ‹Ø§ Ø£Ù…Ø±Ù‹Ø§ Ø³Ù‡Ù„Ù‹Ø§.",
                                                   "en":  "Its small key, block, and round structure make the key schedule and Feistel operations easy to demonstrate by hand."
                                               }
                                           ]
@@ -268,127 +268,127 @@
                            "quizId":  "rsa-basics",
                            "tagline":  {
                                            "en":  "Public-key encryption built on prime numbers.",
-                                           "ar":  "تشفير بالمفتاح العام مبني على الأعداد الأولية."
+                                           "ar":  "ØªØ´ÙÙŠØ± Ø¨Ø§Ù„Ù…ÙØªØ§Ø­ Ø§Ù„Ø¹Ø§Ù… Ù…Ø¨Ù†ÙŠ Ø¹Ù„Ù‰ Ø§Ù„Ø£Ø¹Ø¯Ø§Ø¯ Ø§Ù„Ø£ÙˆÙ„ÙŠØ©."
                                        },
                            "overview":  {
                                             "en":  "RSA is an asymmetric algorithm: one key encrypts and another decrypts. Its security depends on the difficulty of factoring the product of two large primes. CryptoLab uses a deliberately tiny, integer-only version so every step is visible.",
-                                            "ar":  "RSA خوارزمية غير متماثلة: مفتاح يشفر وآخر يفك التشفير. يعتمد أمانها على صعوبة تحليل حاصل ضرب عددين أوليين كبيرين. يستخدم CryptoLab نسخة صغيرة تعليمية تعمل على الأعداد الصحيحة فقط لتكون كل خطوة مرئية."
+                                            "ar":  "RSA Ø®ÙˆØ§Ø±Ø²Ù…ÙŠØ© ØºÙŠØ± Ù…ØªÙ…Ø§Ø«Ù„Ø©: Ù…ÙØªØ§Ø­ ÙŠØ´ÙØ± ÙˆØ¢Ø®Ø± ÙŠÙÙƒ Ø§Ù„ØªØ´ÙÙŠØ±. ÙŠØ¹ØªÙ…Ø¯ Ø£Ù…Ø§Ù†Ù‡Ø§ Ø¹Ù„Ù‰ ØµØ¹ÙˆØ¨Ø© ØªØ­Ù„ÙŠÙ„ Ø­Ø§ØµÙ„ Ø¶Ø±Ø¨ Ø¹Ø¯Ø¯ÙŠÙ† Ø£ÙˆÙ„ÙŠÙŠÙ† ÙƒØ¨ÙŠØ±ÙŠÙ†. ÙŠØ³ØªØ®Ø¯Ù… CryptoLab Ù†Ø³Ø®Ø© ØµØºÙŠØ±Ø© ØªØ¹Ù„ÙŠÙ…ÙŠØ© ØªØ¹Ù…Ù„ Ø¹Ù„Ù‰ Ø§Ù„Ø£Ø¹Ø¯Ø§Ø¯ Ø§Ù„ØµØ­ÙŠØ­Ø© ÙÙ‚Ø· Ù„ØªÙƒÙˆÙ† ÙƒÙ„ Ø®Ø·ÙˆØ© Ù…Ø±Ø¦ÙŠØ©."
                                         },
                            "problem":  {
                                            "en":  "Symmetric ciphers require both people to share a secret key first. RSA lets anyone encrypt with a public key while only the owner of the private key can decrypt.",
-                                           "ar":  "تشفير التماثل يتطلب أن يتشارك الطرفان مفتاحًا سريًا أولًا. يتيح RSA لأي شخص التشفير بالمفتاح العام بينما يفك التشفير فقط مالك المفتاح الخاص."
+                                           "ar":  "ØªØ´ÙÙŠØ± Ø§Ù„ØªÙ…Ø§Ø«Ù„ ÙŠØªØ·Ù„Ø¨ Ø£Ù† ÙŠØªØ´Ø§Ø±Ùƒ Ø§Ù„Ø·Ø±ÙØ§Ù† Ù…ÙØªØ§Ø­Ù‹Ø§ Ø³Ø±ÙŠÙ‹Ø§ Ø£ÙˆÙ„Ù‹Ø§. ÙŠØªÙŠØ­ RSA Ù„Ø£ÙŠ Ø´Ø®Øµ Ø§Ù„ØªØ´ÙÙŠØ± Ø¨Ø§Ù„Ù…ÙØªØ§Ø­ Ø§Ù„Ø¹Ø§Ù… Ø¨ÙŠÙ†Ù…Ø§ ÙŠÙÙƒ Ø§Ù„ØªØ´ÙÙŠØ± ÙÙ‚Ø· Ù…Ø§Ù„Ùƒ Ø§Ù„Ù…ÙØªØ§Ø­ Ø§Ù„Ø®Ø§Øµ."
                                        },
                            "howItWorks":  {
-                                              "en":  "Choose two primes p and q. Compute n = p·q and φ(n) = (p−1)(q−1). Choose e coprime with φ, then find d such that e·d ≡ 1 (mod φ). Encryption is c = mᵉ mod n; decryption is m = cᵈ mod n.",
-                                              "ar":  "اختر عددين أوليين p وq. احسب n = p·q وφ(n) = (p−1)(q−1). اختر e أوليًا مع φ (coprime)، ثم أوجد d بحيث e·d ≡ 1 (mod φ). التشفير c = mᵉ mod n وفك التشفير m = cᵈ mod n."
+                                              "en":  "Choose two primes p and q. Compute n = pÂ·q and Ï†(n) = (pâˆ’1)(qâˆ’1). Choose e coprime with Ï†, then find d such that eÂ·d â‰¡ 1 (mod Ï†). Encryption is c = máµ‰ mod n; decryption is m = cáµˆ mod n.",
+                                              "ar":  "Ø§Ø®ØªØ± Ø¹Ø¯Ø¯ÙŠÙ† Ø£ÙˆÙ„ÙŠÙŠÙ† p Ùˆq. Ø§Ø­Ø³Ø¨ n = pÂ·q ÙˆÏ†(n) = (pâˆ’1)(qâˆ’1). Ø§Ø®ØªØ± e Ø£ÙˆÙ„ÙŠÙ‹Ø§ Ù…Ø¹ Ï† (coprime)ØŒ Ø«Ù… Ø£ÙˆØ¬Ø¯ d Ø¨Ø­ÙŠØ« eÂ·d â‰¡ 1 (mod Ï†). Ø§Ù„ØªØ´ÙÙŠØ± c = máµ‰ mod n ÙˆÙÙƒ Ø§Ù„ØªØ´ÙÙŠØ± m = cáµˆ mod n."
                                           },
                            "steps":  [
                                          {
                                              "title":  {
                                                            "en":  "1. Choose two primes",
-                                                           "ar":  "1. اختر عددين أوليين"
+                                                           "ar":  "1. Ø§Ø®ØªØ± Ø¹Ø¯Ø¯ÙŠÙ† Ø£ÙˆÙ„ÙŠÙŠÙ†"
                                                        },
                                              "body":  {
                                                           "en":  "Real RSA uses primes of hundreds of digits. The playground defaults to p = 53 and q = 59 so the arithmetic stays readable.",
-                                                          "ar":  "يستخدم RSA الحقيقي أعدادًا أولية بمئات الأرقام. يستخدم المختبر افتراضيًا p = 53 وq = 59 لتبقى الحسابات مفهومة."
+                                                          "ar":  "ÙŠØ³ØªØ®Ø¯Ù… RSA Ø§Ù„Ø­Ù‚ÙŠÙ‚ÙŠ Ø£Ø¹Ø¯Ø§Ø¯Ù‹Ø§ Ø£ÙˆÙ„ÙŠØ© Ø¨Ù…Ø¦Ø§Øª Ø§Ù„Ø£Ø±Ù‚Ø§Ù…. ÙŠØ³ØªØ®Ø¯Ù… Ø§Ù„Ù…Ø®ØªØ¨Ø± Ø§ÙØªØ±Ø§Ø¶ÙŠÙ‹Ø§ p = 53 Ùˆq = 59 Ù„ØªØ¨Ù‚Ù‰ Ø§Ù„Ø­Ø³Ø§Ø¨Ø§Øª Ù…ÙÙ‡ÙˆÙ…Ø©."
                                                       }
                                          },
                                          {
                                              "title":  {
                                                            "en":  "2. Build the modulus",
-                                                           "ar":  "2. بناء المعامل"
+                                                           "ar":  "2. Ø¨Ù†Ø§Ø¡ Ø§Ù„Ù…Ø¹Ø§Ù…Ù„"
                                                        },
                                              "body":  {
-                                                          "en":  "n = p·q is part of both keys. With the defaults, n = 53 × 59 = 3127.",
-                                                          "ar":  "n = p·q جزء من المفتاحين. بالقيم الافتراضية n = 53 × 59 = 3127."
+                                                          "en":  "n = pÂ·q is part of both keys. With the defaults, n = 53 Ã— 59 = 3127.",
+                                                          "ar":  "n = pÂ·q Ø¬Ø²Ø¡ Ù…Ù† Ø§Ù„Ù…ÙØªØ§Ø­ÙŠÙ†. Ø¨Ø§Ù„Ù‚ÙŠÙ… Ø§Ù„Ø§ÙØªØ±Ø§Ø¶ÙŠØ© n = 53 Ã— 59 = 3127."
                                                       }
                                          },
                                          {
                                              "title":  {
                                                            "en":  "3. Compute the totient",
-                                                           "ar":  "3. حساب دالة أويلر"
+                                                           "ar":  "3. Ø­Ø³Ø§Ø¨ Ø¯Ø§Ù„Ø© Ø£ÙˆÙŠÙ„Ø±"
                                                        },
                                              "body":  {
-                                                          "en":  "φ(n) = (p−1)(q−1) = 52 × 58 = 3016. It is secret in real implementations because it reveals the primes.",
-                                                          "ar":  "φ(n) = (p−1)(q−1) = 52 × 58 = 3016. تبقى سرية في التطبيقات الحقيقية لأنها تكشف العددين الأوليين."
+                                                          "en":  "Ï†(n) = (pâˆ’1)(qâˆ’1) = 52 Ã— 58 = 3016. It is secret in real implementations because it reveals the primes.",
+                                                          "ar":  "Ï†(n) = (pâˆ’1)(qâˆ’1) = 52 Ã— 58 = 3016. ØªØ¨Ù‚Ù‰ Ø³Ø±ÙŠØ© ÙÙŠ Ø§Ù„ØªØ·Ø¨ÙŠÙ‚Ø§Øª Ø§Ù„Ø­Ù‚ÙŠÙ‚ÙŠØ© Ù„Ø£Ù†Ù‡Ø§ ØªÙƒØ´Ù Ø§Ù„Ø¹Ø¯Ø¯ÙŠÙ† Ø§Ù„Ø£ÙˆÙ„ÙŠÙŠÙ†."
                                                       }
                                          },
                                          {
                                              "title":  {
                                                            "en":  "4. Pick the public exponent",
-                                                           "ar":  "4. اختيار الأس العام"
+                                                           "ar":  "4. Ø§Ø®ØªÙŠØ§Ø± Ø§Ù„Ø£Ø³ Ø§Ù„Ø¹Ø§Ù…"
                                                        },
                                              "body":  {
-                                                          "en":  "e must satisfy 1 \u003c e \u003c φ(n) and gcd(e, φ(n)) = 1. The default e = 3 works for these small primes.",
-                                                          "ar":  "يجب أن يحقق e الشرط 1 \u003c e \u003c φ(n) وأن يكون gcd(e, φ(n)) = 1. القيمة الافتراضية e = 3 مناسبة لهذه الأعداد الصغيرة."
+                                                          "en":  "e must satisfy 1 \u003c e \u003c Ï†(n) and gcd(e, Ï†(n)) = 1. The default e = 3 works for these small primes.",
+                                                          "ar":  "ÙŠØ¬Ø¨ Ø£Ù† ÙŠØ­Ù‚Ù‚ e Ø§Ù„Ø´Ø±Ø· 1 \u003c e \u003c Ï†(n) ÙˆØ£Ù† ÙŠÙƒÙˆÙ† gcd(e, Ï†(n)) = 1. Ø§Ù„Ù‚ÙŠÙ…Ø© Ø§Ù„Ø§ÙØªØ±Ø§Ø¶ÙŠØ© e = 3 Ù…Ù†Ø§Ø³Ø¨Ø© Ù„Ù‡Ø°Ù‡ Ø§Ù„Ø£Ø¹Ø¯Ø§Ø¯ Ø§Ù„ØµØºÙŠØ±Ø©."
                                                       }
                                          },
                                          {
                                              "title":  {
                                                            "en":  "5. Compute the private exponent",
-                                                           "ar":  "5. حساب الأس الخاص"
+                                                           "ar":  "5. Ø­Ø³Ø§Ø¨ Ø§Ù„Ø£Ø³ Ø§Ù„Ø®Ø§Øµ"
                                                        },
                                              "body":  {
-                                                          "en":  "d is the modular inverse of e modulo φ(n). Here d = 2011, because 3 × 2011 = 6033 = 2 × 3016 + 1.",
-                                                          "ar":  "d هو المعكوس المعياري لـe بالنسبة إلى φ(n). هنا d = 2011 لأن 3 × 2011 = 6033 = 2 × 3016 + 1."
+                                                          "en":  "d is the modular inverse of e modulo Ï†(n). Here d = 2011, because 3 Ã— 2011 = 6033 = 2 Ã— 3016 + 1.",
+                                                          "ar":  "d Ù‡Ùˆ Ø§Ù„Ù…Ø¹ÙƒÙˆØ³ Ø§Ù„Ù…Ø¹ÙŠØ§Ø±ÙŠ Ù„Ù€e Ø¨Ø§Ù„Ù†Ø³Ø¨Ø© Ø¥Ù„Ù‰ Ï†(n). Ù‡Ù†Ø§ d = 2011 Ù„Ø£Ù† 3 Ã— 2011 = 6033 = 2 Ã— 3016 + 1."
                                                       }
                                          },
                                          {
                                              "title":  {
                                                            "en":  "6. Encrypt and decrypt",
-                                                           "ar":  "6. التشفير وفك التشفير"
+                                                           "ar":  "6. Ø§Ù„ØªØ´ÙÙŠØ± ÙˆÙÙƒ Ø§Ù„ØªØ´ÙÙŠØ±"
                                                        },
                                              "body":  {
-                                                          "en":  "Encrypt m = 42: 42³ mod 3127 = 2167. Decrypt: 2167²⁰¹¹ mod 3127 = 42. Only someone with d can reverse the operation.",
-                                                          "ar":  "شفّر m = 42: 42³ mod 3127 = 2167. فك التشفير: 2167²⁰¹¹ mod 3127 = 42. فقط من يملك d يستطيع عكس العملية."
+                                                          "en":  "Encrypt m = 42: 42Â³ mod 3127 = 2167. Decrypt: 2167Â²â°Â¹Â¹ mod 3127 = 42. Only someone with d can reverse the operation.",
+                                                          "ar":  "Ø´ÙÙ‘Ø± m = 42: 42Â³ mod 3127 = 2167. ÙÙƒ Ø§Ù„ØªØ´ÙÙŠØ±: 2167Â²â°Â¹Â¹ mod 3127 = 42. ÙÙ‚Ø· Ù…Ù† ÙŠÙ…Ù„Ùƒ d ÙŠØ³ØªØ·ÙŠØ¹ Ø¹ÙƒØ³ Ø§Ù„Ø¹Ù…Ù„ÙŠØ©."
                                                       }
                                          }
                                      ],
                            "inputs":  [
                                           {
                                               "en":  "A non-negative integer message smaller than n.",
-                                              "ar":  "رسالة على شكل عدد صحيح غير سالب وأصغر من n."
+                                              "ar":  "Ø±Ø³Ø§Ù„Ø© Ø¹Ù„Ù‰ Ø´ÙƒÙ„ Ø¹Ø¯Ø¯ ØµØ­ÙŠØ­ ØºÙŠØ± Ø³Ø§Ù„Ø¨ ÙˆØ£ØµØºØ± Ù…Ù† n."
                                           },
                                           {
                                               "en":  "Optional primes p and q and public exponent e.",
-                                              "ar":  "أعداد أولية اختيارية p وq وأس عام e."
+                                              "ar":  "Ø£Ø¹Ø¯Ø§Ø¯ Ø£ÙˆÙ„ÙŠØ© Ø§Ø®ØªÙŠØ§Ø±ÙŠØ© p Ùˆq ÙˆØ£Ø³ Ø¹Ø§Ù… e."
                                           }
                                       ],
                            "outputs":  [
                                            {
                                                "en":  "Ciphertext as an integer.",
-                                               "ar":  "نص مشفر على شكل عدد صحيح."
+                                               "ar":  "Ù†Øµ Ù…Ø´ÙØ± Ø¹Ù„Ù‰ Ø´ÙƒÙ„ Ø¹Ø¯Ø¯ ØµØ­ÙŠØ­."
                                            },
                                            {
                                                "en":  "The public key {e, n} and, for decryption, the private key {d, n}.",
-                                               "ar":  "المفتاح العام {e, n}، وللفك المفتاح الخاص {d, n}."
+                                               "ar":  "Ø§Ù„Ù…ÙØªØ§Ø­ Ø§Ù„Ø¹Ø§Ù… {e, n}ØŒ ÙˆÙ„Ù„ÙÙƒ Ø§Ù„Ù…ÙØªØ§Ø­ Ø§Ù„Ø®Ø§Øµ {d, n}."
                                            }
                                        ],
                            "example":  {
                                            "en":  "With p=53, q=59, e=3 and message 42, the backend returns ciphertext 2167 and private exponent 2011.",
-                                           "ar":  "باستخدام p=53 وq=59 وe=3 والرسالة 42، يعيد الخادم النص المشفر 2167 والأس الخاص 2011."
+                                           "ar":  "Ø¨Ø§Ø³ØªØ®Ø¯Ø§Ù… p=53 Ùˆq=59 Ùˆe=3 ÙˆØ§Ù„Ø±Ø³Ø§Ù„Ø© 42ØŒ ÙŠØ¹ÙŠØ¯ Ø§Ù„Ø®Ø§Ø¯Ù… Ø§Ù„Ù†Øµ Ø§Ù„Ù…Ø´ÙØ± 2167 ÙˆØ§Ù„Ø£Ø³ Ø§Ù„Ø®Ø§Øµ 2011."
                                        },
                            "warning":  {
                                            "en":  "This is textbook RSA with tiny numbers and no padding. Real RSA needs OAEP padding, primes of at least 2048 bits, and constant-time implementations. Never encrypt raw text or short guesses with plain RSA.",
-                                           "ar":  "هذا RSA كتابي بأعداد صغيرة ودون حشو. يحتاج RSA الحقيقي إلى حشو OAEP وأعداد أولية بطول 2048 بت على الأقل وتنفيذ ثابت الزمن. لا تشفّر نصًا خامًا أو تخمينات قصيرة بـRSA العادي أبدًا."
+                                           "ar":  "Ù‡Ø°Ø§ RSA ÙƒØªØ§Ø¨ÙŠ Ø¨Ø£Ø¹Ø¯Ø§Ø¯ ØµØºÙŠØ±Ø© ÙˆØ¯ÙˆÙ† Ø­Ø´Ùˆ. ÙŠØ­ØªØ§Ø¬ RSA Ø§Ù„Ø­Ù‚ÙŠÙ‚ÙŠ Ø¥Ù„Ù‰ Ø­Ø´Ùˆ OAEP ÙˆØ£Ø¹Ø¯Ø§Ø¯ Ø£ÙˆÙ„ÙŠØ© Ø¨Ø·ÙˆÙ„ 2048 Ø¨Øª Ø¹Ù„Ù‰ Ø§Ù„Ø£Ù‚Ù„ ÙˆØªÙ†ÙÙŠØ° Ø«Ø§Ø¨Øª Ø§Ù„Ø²Ù…Ù†. Ù„Ø§ ØªØ´ÙÙ‘Ø± Ù†ØµÙ‹Ø§ Ø®Ø§Ù…Ù‹Ø§ Ø£Ùˆ ØªØ®Ù…ÙŠÙ†Ø§Øª Ù‚ØµÙŠØ±Ø© Ø¨Ù€RSA Ø§Ù„Ø¹Ø§Ø¯ÙŠ Ø£Ø¨Ø¯Ù‹Ø§."
                                        },
                            "realWorld":  {
                                              "en":  "RSA is used in TLS certificates and signatures, often together with symmetric encryption in hybrid schemes because it is slow for bulk data.",
-                                             "ar":  "يُستخدم RSA في شهادات TLS والتوقيعات، وغالبًا مع تشفير متماثل في أنظمة هجينة لأنه بطيء مع البيانات الكبيرة."
+                                             "ar":  "ÙŠÙØ³ØªØ®Ø¯Ù… RSA ÙÙŠ Ø´Ù‡Ø§Ø¯Ø§Øª TLS ÙˆØ§Ù„ØªÙˆÙ‚ÙŠØ¹Ø§ØªØŒ ÙˆØºØ§Ù„Ø¨Ù‹Ø§ Ù…Ø¹ ØªØ´ÙÙŠØ± Ù…ØªÙ…Ø§Ø«Ù„ ÙÙŠ Ø£Ù†Ø¸Ù…Ø© Ù‡Ø¬ÙŠÙ†Ø© Ù„Ø£Ù†Ù‡ Ø¨Ø·ÙŠØ¡ Ù…Ø¹ Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„ÙƒØ¨ÙŠØ±Ø©."
                                          },
                            "limitations":  {
                                                "en":  "Plain RSA is deterministic and malleable. Small parameters are factorable, and the algorithm is unsuitable for large messages.",
-                                               "ar":  "RSA العادي حتمي وقابل للتعديل. يمكن تحليل المعاملات الصغيرة، والخوارزمية غير مناسبة للرسائل الكبيرة."
+                                               "ar":  "RSA Ø§Ù„Ø¹Ø§Ø¯ÙŠ Ø­ØªÙ…ÙŠ ÙˆÙ‚Ø§Ø¨Ù„ Ù„Ù„ØªØ¹Ø¯ÙŠÙ„. ÙŠÙ…ÙƒÙ† ØªØ­Ù„ÙŠÙ„ Ø§Ù„Ù…Ø¹Ø§Ù…Ù„Ø§Øª Ø§Ù„ØµØºÙŠØ±Ø©ØŒ ÙˆØ§Ù„Ø®ÙˆØ§Ø±Ø²Ù…ÙŠØ© ØºÙŠØ± Ù…Ù†Ø§Ø³Ø¨Ø© Ù„Ù„Ø±Ø³Ø§Ø¦Ù„ Ø§Ù„ÙƒØ¨ÙŠØ±Ø©."
                                            },
                            "formulas":  [
                                             {
-                                                "ar":  "n = p × q؛ و φ(n) = (p − 1)(q − 1)؛ والتشفير c = m^e mod n؛ وفك التشفير m = c^d mod n.",
-                                                "en":  "n = p × q; φ(n) = (p − 1)(q − 1); c = m^e mod n; m = c^d mod n."
+                                                "ar":  "n = p Ã— qØ› Ùˆ Ï†(n) = (p âˆ’ 1)(q âˆ’ 1)Ø› ÙˆØ§Ù„ØªØ´ÙÙŠØ± c = m^e mod nØ› ÙˆÙÙƒ Ø§Ù„ØªØ´ÙÙŠØ± m = c^d mod n.",
+                                                "en":  "n = p Ã— q; Ï†(n) = (p âˆ’ 1)(q âˆ’ 1); c = m^e mod n; m = c^d mod n."
                                             }
                                         ],
                            "advantages":  [
                                               {
-                                                  "ar":  "يمكن نشر المفتاح العام مع إبقاء المفتاح الخاص سريًا؛ ويدعم RSA التشفير والتوقيعات الرقمية عند استخدام الحشو والبروتوكولات المناسبة.",
+                                                  "ar":  "ÙŠÙ…ÙƒÙ† Ù†Ø´Ø± Ø§Ù„Ù…ÙØªØ§Ø­ Ø§Ù„Ø¹Ø§Ù… Ù…Ø¹ Ø¥Ø¨Ù‚Ø§Ø¡ Ø§Ù„Ù…ÙØªØ§Ø­ Ø§Ù„Ø®Ø§Øµ Ø³Ø±ÙŠÙ‹Ø§Ø› ÙˆÙŠØ¯Ø¹Ù… RSA Ø§Ù„ØªØ´ÙÙŠØ± ÙˆØ§Ù„ØªÙˆÙ‚ÙŠØ¹Ø§Øª Ø§Ù„Ø±Ù‚Ù…ÙŠØ© Ø¹Ù†Ø¯ Ø§Ø³ØªØ®Ø¯Ø§Ù… Ø§Ù„Ø­Ø´Ùˆ ÙˆØ§Ù„Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„Ø§Øª Ø§Ù„Ù…Ù†Ø§Ø³Ø¨Ø©.",
                                                   "en":  "A public key can be shared openly while the corresponding private key remains secret; RSA can support encryption and digital signatures when used with proper padding and protocols."
                                               }
                                           ]
@@ -401,121 +401,121 @@
                            "quizId":  "dh-basics",
                            "tagline":  {
                                            "en":  "Agree on a secret key over a public channel.",
-                                           "ar":  "اتفق على مفتاح سري عبر قناة عامة."
+                                           "ar":  "Ø§ØªÙÙ‚ Ø¹Ù„Ù‰ Ù…ÙØªØ§Ø­ Ø³Ø±ÙŠ Ø¹Ø¨Ø± Ù‚Ù†Ø§Ø© Ø¹Ø§Ù…Ø©."
                                        },
                            "overview":  {
                                             "en":  "Diffie-Hellman is a key-exchange algorithm, not an encryption algorithm. Two people combine their private numbers with public values to arrive at the same shared secret, which they can then use with a symmetric cipher.",
-                                            "ar":  "Diffie-Hellman خوارزمية لتبادل المفاتيح وليست خوارزمية تشفير. يجمع شخصان أرقامهما الخاصة مع قيم عامة للوصول إلى نفس السر المشترك، ثم يستخدمانه مع تشفير متماثل."
+                                            "ar":  "Diffie-Hellman Ø®ÙˆØ§Ø±Ø²Ù…ÙŠØ© Ù„ØªØ¨Ø§Ø¯Ù„ Ø§Ù„Ù…ÙØ§ØªÙŠØ­ ÙˆÙ„ÙŠØ³Øª Ø®ÙˆØ§Ø±Ø²Ù…ÙŠØ© ØªØ´ÙÙŠØ±. ÙŠØ¬Ù…Ø¹ Ø´Ø®ØµØ§Ù† Ø£Ø±Ù‚Ø§Ù…Ù‡Ù…Ø§ Ø§Ù„Ø®Ø§ØµØ© Ù…Ø¹ Ù‚ÙŠÙ… Ø¹Ø§Ù…Ø© Ù„Ù„ÙˆØµÙˆÙ„ Ø¥Ù„Ù‰ Ù†ÙØ³ Ø§Ù„Ø³Ø± Ø§Ù„Ù…Ø´ØªØ±ÙƒØŒ Ø«Ù… ÙŠØ³ØªØ®Ø¯Ù…Ø§Ù†Ù‡ Ù…Ø¹ ØªØ´ÙÙŠØ± Ù…ØªÙ…Ø§Ø«Ù„."
                                         },
                            "problem":  {
                                            "en":  "Two people need the same secret key, but every message between them can be read by an eavesdropper. They cannot send the key directly.",
-                                           "ar":  "يحتاج شخصان إلى نفس المفتاح السري، لكن كل رسالة بينهما قد يقرأها متنصت. لا يمكنهما إرسال المفتاح مباشرة."
+                                           "ar":  "ÙŠØ­ØªØ§Ø¬ Ø´Ø®ØµØ§Ù† Ø¥Ù„Ù‰ Ù†ÙØ³ Ø§Ù„Ù…ÙØªØ§Ø­ Ø§Ù„Ø³Ø±ÙŠØŒ Ù„ÙƒÙ† ÙƒÙ„ Ø±Ø³Ø§Ù„Ø© Ø¨ÙŠÙ†Ù‡Ù…Ø§ Ù‚Ø¯ ÙŠÙ‚Ø±Ø£Ù‡Ø§ Ù…ØªÙ†ØµØª. Ù„Ø§ ÙŠÙ…ÙƒÙ†Ù‡Ù…Ø§ Ø¥Ø±Ø³Ø§Ù„ Ø§Ù„Ù…ÙØªØ§Ø­ Ù…Ø¨Ø§Ø´Ø±Ø©."
                                        },
                            "howItWorks":  {
-                                              "en":  "Both sides agree on a prime p and a base g. Alice picks private a and publishes A = gᵃ mod p. Bob picks private b and publishes B = gᵇ mod p. Alice computes Bᵃ mod p, Bob computes Aᵇ mod p, and both get the same key.",
-                                              "ar":  "يتفق الطرفان على عدد أولي p وأساس g. تختار أليس قيمة خاصة a وتنشر A = gᵃ mod p. يختار بوب قيمة خاصة b وينشر B = gᵇ mod p. تحسب أليس Bᵃ mod p ويحسب بوب Aᵇ mod p، فيحصلان على نفس المفتاح."
+                                              "en":  "Both sides agree on a prime p and a base g. Alice picks private a and publishes A = gáµƒ mod p. Bob picks private b and publishes B = gáµ‡ mod p. Alice computes Báµƒ mod p, Bob computes Aáµ‡ mod p, and both get the same key.",
+                                              "ar":  "ÙŠØªÙÙ‚ Ø§Ù„Ø·Ø±ÙØ§Ù† Ø¹Ù„Ù‰ Ø¹Ø¯Ø¯ Ø£ÙˆÙ„ÙŠ p ÙˆØ£Ø³Ø§Ø³ g. ØªØ®ØªØ§Ø± Ø£Ù„ÙŠØ³ Ù‚ÙŠÙ…Ø© Ø®Ø§ØµØ© a ÙˆØªÙ†Ø´Ø± A = gáµƒ mod p. ÙŠØ®ØªØ§Ø± Ø¨ÙˆØ¨ Ù‚ÙŠÙ…Ø© Ø®Ø§ØµØ© b ÙˆÙŠÙ†Ø´Ø± B = gáµ‡ mod p. ØªØ­Ø³Ø¨ Ø£Ù„ÙŠØ³ Báµƒ mod p ÙˆÙŠØ­Ø³Ø¨ Ø¨ÙˆØ¨ Aáµ‡ mod pØŒ ÙÙŠØ­ØµÙ„Ø§Ù† Ø¹Ù„Ù‰ Ù†ÙØ³ Ø§Ù„Ù…ÙØªØ§Ø­."
                                           },
                            "steps":  [
                                          {
                                              "title":  {
                                                            "en":  "1. Agree on public parameters",
-                                                           "ar":  "1. الاتفاق على القيم العامة"
+                                                           "ar":  "1. Ø§Ù„Ø§ØªÙØ§Ù‚ Ø¹Ù„Ù‰ Ø§Ù„Ù‚ÙŠÙ… Ø§Ù„Ø¹Ø§Ù…Ø©"
                                                        },
                                              "body":  {
                                                           "en":  "p and g are public. Real systems use very large primes and standardized groups; the example uses p = 23 and g = 5.",
-                                                          "ar":  "p وg قيمتان عامتان. تستخدم الأنظمة الحقيقية أعدادًا أولية كبيرة ومجموعات معيارية، بينما يستخدم المثال p = 23 وg = 5."
+                                                          "ar":  "p Ùˆg Ù‚ÙŠÙ…ØªØ§Ù† Ø¹Ø§Ù…ØªØ§Ù†. ØªØ³ØªØ®Ø¯Ù… Ø§Ù„Ø£Ù†Ø¸Ù…Ø© Ø§Ù„Ø­Ù‚ÙŠÙ‚ÙŠØ© Ø£Ø¹Ø¯Ø§Ø¯Ù‹Ø§ Ø£ÙˆÙ„ÙŠØ© ÙƒØ¨ÙŠØ±Ø© ÙˆÙ…Ø¬Ù…ÙˆØ¹Ø§Øª Ù…Ø¹ÙŠØ§Ø±ÙŠØ©ØŒ Ø¨ÙŠÙ†Ù…Ø§ ÙŠØ³ØªØ®Ø¯Ù… Ø§Ù„Ù…Ø«Ø§Ù„ p = 23 Ùˆg = 5."
                                                       }
                                          },
                                          {
                                              "title":  {
                                                            "en":  "2. Alice creates her public value",
-                                                           "ar":  "2. أليس تنشئ قيمتها العامة"
+                                                           "ar":  "2. Ø£Ù„ÙŠØ³ ØªÙ†Ø´Ø¦ Ù‚ÙŠÙ…ØªÙ‡Ø§ Ø§Ù„Ø¹Ø§Ù…Ø©"
                                                        },
                                              "body":  {
-                                                          "en":  "Alice keeps a = 6 secret and publishes A = 5⁶ mod 23 = 8.",
-                                                          "ar":  "تحتفظ أليس بـa = 6 سرًا وتنشر A = 5⁶ mod 23 = 8."
+                                                          "en":  "Alice keeps a = 6 secret and publishes A = 5â¶ mod 23 = 8.",
+                                                          "ar":  "ØªØ­ØªÙØ¸ Ø£Ù„ÙŠØ³ Ø¨Ù€a = 6 Ø³Ø±Ù‹Ø§ ÙˆØªÙ†Ø´Ø± A = 5â¶ mod 23 = 8."
                                                       }
                                          },
                                          {
                                              "title":  {
                                                            "en":  "3. Bob creates his public value",
-                                                           "ar":  "3. بوب ينشئ قيمته العامة"
+                                                           "ar":  "3. Ø¨ÙˆØ¨ ÙŠÙ†Ø´Ø¦ Ù‚ÙŠÙ…ØªÙ‡ Ø§Ù„Ø¹Ø§Ù…Ø©"
                                                        },
                                              "body":  {
-                                                          "en":  "Bob keeps b = 15 secret and publishes B = 5¹⁵ mod 23 = 19.",
-                                                          "ar":  "يحتفظ بوب بـb = 15 سرًا وينشر B = 5¹⁵ mod 23 = 19."
+                                                          "en":  "Bob keeps b = 15 secret and publishes B = 5Â¹âµ mod 23 = 19.",
+                                                          "ar":  "ÙŠØ­ØªÙØ¸ Ø¨ÙˆØ¨ Ø¨Ù€b = 15 Ø³Ø±Ù‹Ø§ ÙˆÙŠÙ†Ø´Ø± B = 5Â¹âµ mod 23 = 19."
                                                       }
                                          },
                                          {
                                              "title":  {
                                                            "en":  "4. Each derives the shared key",
-                                                           "ar":  "4. كل طرف يستنتج المفتاح المشترك"
+                                                           "ar":  "4. ÙƒÙ„ Ø·Ø±Ù ÙŠØ³ØªÙ†ØªØ¬ Ø§Ù„Ù…ÙØªØ§Ø­ Ø§Ù„Ù…Ø´ØªØ±Ùƒ"
                                                        },
                                              "body":  {
-                                                          "en":  "Alice computes K = Bᵃ mod p = 19⁶ mod 23 = 2. Bob computes K = Aᵇ mod p = 8¹⁵ mod 23 = 2. The eavesdropper sees p, g, A and B but not a or b.",
-                                                          "ar":  "تحسب أليس K = Bᵃ mod p = 19⁶ mod 23 = 2. ويحسب بوب K = Aᵇ mod p = 8¹⁵ mod 23 = 2. يرى المتنصت p وg وA وB لكنه لا يرى a أو b."
+                                                          "en":  "Alice computes K = Báµƒ mod p = 19â¶ mod 23 = 2. Bob computes K = Aáµ‡ mod p = 8Â¹âµ mod 23 = 2. The eavesdropper sees p, g, A and B but not a or b.",
+                                                          "ar":  "ØªØ­Ø³Ø¨ Ø£Ù„ÙŠØ³ K = Báµƒ mod p = 19â¶ mod 23 = 2. ÙˆÙŠØ­Ø³Ø¨ Ø¨ÙˆØ¨ K = Aáµ‡ mod p = 8Â¹âµ mod 23 = 2. ÙŠØ±Ù‰ Ø§Ù„Ù…ØªÙ†ØµØª p Ùˆg ÙˆA ÙˆB Ù„ÙƒÙ†Ù‡ Ù„Ø§ ÙŠØ±Ù‰ a Ø£Ùˆ b."
                                                       }
                                          },
                                          {
                                              "title":  {
                                                            "en":  "5. Use the key",
-                                                           "ar":  "5. استخدام المفتاح"
+                                                           "ar":  "5. Ø§Ø³ØªØ®Ø¯Ø§Ù… Ø§Ù„Ù…ÙØªØ§Ø­"
                                                        },
                                              "body":  {
-                                                          "en":  "Both now hold the same 256-bit key in a real system. It is used with AES or another symmetric cipher. Diffie-Hellman itself does not encrypt anything.",
-                                                          "ar":  "يملك الطرفان الآن نفس المفتاح بطول 256 بت في النظام الحقيقي. يُستخدم مع AES أو غيره من التشفير المتماثل. Diffie-Hellman نفسه لا يشفّر شيئًا."
+                                                          "en":  "Both now hold the same 256-bit key in a real system. It is used with a suitable symmetric cipher. Diffie-Hellman itself does not encrypt anything.",
+                                                          "ar":  "ÙŠÙ…Ù„Ùƒ Ø§Ù„Ø·Ø±ÙØ§Ù† Ø§Ù„Ø¢Ù† Ù†ÙØ³ Ø§Ù„Ù…ÙØªØ§Ø­ Ø¨Ø·ÙˆÙ„ 256 Ø¨Øª ÙÙŠ Ø§Ù„Ù†Ø¸Ø§Ù… Ø§Ù„Ø­Ù‚ÙŠÙ‚ÙŠ. ÙŠÙØ³ØªØ®Ø¯Ù… Ù…Ø¹ a modern symmetric cipher Ø£Ùˆ ØºÙŠØ±Ù‡ Ù…Ù† Ø§Ù„ØªØ´ÙÙŠØ± Ø§Ù„Ù…ØªÙ…Ø§Ø«Ù„. Diffie-Hellman Ù†ÙØ³Ù‡ Ù„Ø§ ÙŠØ´ÙÙ‘Ø± Ø´ÙŠØ¦Ù‹Ø§."
                                                       }
                                          }
                                      ],
                            "inputs":  [
                                           {
                                               "en":  "A prime p greater than 2.",
-                                              "ar":  "عدد أولي p أكبر من 2."
+                                              "ar":  "Ø¹Ø¯Ø¯ Ø£ÙˆÙ„ÙŠ p Ø£ÙƒØ¨Ø± Ù…Ù† 2."
                                           },
                                           {
                                               "en":  "A base g with 1 \u003c g \u003c p.",
-                                              "ar":  "أساس g بحيث 1 \u003c g \u003c p."
+                                              "ar":  "Ø£Ø³Ø§Ø³ g Ø¨Ø­ÙŠØ« 1 \u003c g \u003c p."
                                           },
                                           {
                                               "en":  "Two private values greater than 0.",
-                                              "ar":  "قيمتان خاصتان أكبر من 0."
+                                              "ar":  "Ù‚ÙŠÙ…ØªØ§Ù† Ø®Ø§ØµØªØ§Ù† Ø£ÙƒØ¨Ø± Ù…Ù† 0."
                                           }
                                       ],
                            "outputs":  [
                                            {
                                                "en":  "Public values A and B.",
-                                               "ar":  "القيمتان العامتان A وB."
+                                               "ar":  "Ø§Ù„Ù‚ÙŠÙ…ØªØ§Ù† Ø§Ù„Ø¹Ø§Ù…ØªØ§Ù† A ÙˆB."
                                            },
                                            {
                                                "en":  "The two derived shared keys and whether they match.",
-                                               "ar":  "المفتاحان المشتركان المستنتجان وما إذا كانا متطابقين."
+                                               "ar":  "Ø§Ù„Ù…ÙØªØ§Ø­Ø§Ù† Ø§Ù„Ù…Ø´ØªØ±ÙƒØ§Ù† Ø§Ù„Ù…Ø³ØªÙ†ØªØ¬Ø§Ù† ÙˆÙ…Ø§ Ø¥Ø°Ø§ ÙƒØ§Ù†Ø§ Ù…ØªØ·Ø§Ø¨Ù‚ÙŠÙ†."
                                            }
                                        ],
                            "example":  {
                                            "en":  "The backend simulation with p=23, g=5, a=6 and b=15 returns A=8, B=19 and shared key 2 on both sides.",
-                                           "ar":  "محاكاة الخادم باستخدام p=23 وg=5 وa=6 وb=15 تعيد A=8 وB=19 والمفتاح المشترك 2 على الجانبين."
+                                           "ar":  "Ù…Ø­Ø§ÙƒØ§Ø© Ø§Ù„Ø®Ø§Ø¯Ù… Ø¨Ø§Ø³ØªØ®Ø¯Ø§Ù… p=23 Ùˆg=5 Ùˆa=6 Ùˆb=15 ØªØ¹ÙŠØ¯ A=8 ÙˆB=19 ÙˆØ§Ù„Ù…ÙØªØ§Ø­ Ø§Ù„Ù…Ø´ØªØ±Ùƒ 2 Ø¹Ù„Ù‰ Ø§Ù„Ø¬Ø§Ù†Ø¨ÙŠÙ†."
                                        },
                            "warning":  {
                                            "en":  "Diffie-Hellman without authentication is vulnerable to a man-in-the-middle attack. Real deployments must authenticate public values, for example with certificates in TLS. Use standardized elliptic-curve groups (ECDHE) rather than small primes.",
-                                           "ar":  "Diffie-Hellman بدون مصادقة عرضة لهجوم رجل في المنتصف. يجب أن تتحقق النشرات الحقيقية من القيم العامة، مثلًا بشهادات في TLS. استخدم مجموعات منحنيات بيضاوية معيارية (ECDHE) بدل الأعداد الأولية الصغيرة."
+                                           "ar":  "Diffie-Hellman Ø¨Ø¯ÙˆÙ† Ù…ØµØ§Ø¯Ù‚Ø© Ø¹Ø±Ø¶Ø© Ù„Ù‡Ø¬ÙˆÙ… Ø±Ø¬Ù„ ÙÙŠ Ø§Ù„Ù…Ù†ØªØµÙ. ÙŠØ¬Ø¨ Ø£Ù† ØªØªØ­Ù‚Ù‚ Ø§Ù„Ù†Ø´Ø±Ø§Øª Ø§Ù„Ø­Ù‚ÙŠÙ‚ÙŠØ© Ù…Ù† Ø§Ù„Ù‚ÙŠÙ… Ø§Ù„Ø¹Ø§Ù…Ø©ØŒ Ù…Ø«Ù„Ù‹Ø§ Ø¨Ø´Ù‡Ø§Ø¯Ø§Øª ÙÙŠ TLS. Ø§Ø³ØªØ®Ø¯Ù… Ù…Ø¬Ù…ÙˆØ¹Ø§Øª Ù…Ù†Ø­Ù†ÙŠØ§Øª Ø¨ÙŠØ¶Ø§ÙˆÙŠØ© Ù…Ø¹ÙŠØ§Ø±ÙŠØ© (ECDHE) Ø¨Ø¯Ù„ Ø§Ù„Ø£Ø¹Ø¯Ø§Ø¯ Ø§Ù„Ø£ÙˆÙ„ÙŠØ© Ø§Ù„ØµØºÙŠØ±Ø©."
                                        },
                            "realWorld":  {
                                              "en":  "ECDHE is used in TLS, SSH and Signal-style protocols to agree on a fresh session key for every connection.",
-                                             "ar":  "يُستخدم ECDHE في TLS وSSH وبروتوكولات على نمط Signal للاتفاق على مفتاح جلسة جديد لكل اتصال."
+                                             "ar":  "ÙŠÙØ³ØªØ®Ø¯Ù… ECDHE ÙÙŠ TLS ÙˆSSH ÙˆØ¨Ø±ÙˆØªÙˆÙƒÙˆÙ„Ø§Øª Ø¹Ù„Ù‰ Ù†Ù…Ø· Signal Ù„Ù„Ø§ØªÙØ§Ù‚ Ø¹Ù„Ù‰ Ù…ÙØªØ§Ø­ Ø¬Ù„Ø³Ø© Ø¬Ø¯ÙŠØ¯ Ù„ÙƒÙ„ Ø§ØªØµØ§Ù„."
                                          },
                            "limitations":  {
                                                "en":  "It provides no authentication by itself, does not encrypt messages, and requires large, well-chosen groups to resist discrete-logarithm attacks.",
-                                               "ar":  "لا توفر مصادقة بحد ذاتها، ولا تشفّر الرسائل، وتتطلب مجموعات كبيرة ومختارة جيدًا لمقاومة هجمات اللوغاريتم المتقطع."
+                                               "ar":  "Ù„Ø§ ØªÙˆÙØ± Ù…ØµØ§Ø¯Ù‚Ø© Ø¨Ø­Ø¯ Ø°Ø§ØªÙ‡Ø§ØŒ ÙˆÙ„Ø§ ØªØ´ÙÙ‘Ø± Ø§Ù„Ø±Ø³Ø§Ø¦Ù„ØŒ ÙˆØªØªØ·Ù„Ø¨ Ù…Ø¬Ù…ÙˆØ¹Ø§Øª ÙƒØ¨ÙŠØ±Ø© ÙˆÙ…Ø®ØªØ§Ø±Ø© Ø¬ÙŠØ¯Ù‹Ø§ Ù„Ù…Ù‚Ø§ÙˆÙ…Ø© Ù‡Ø¬Ù…Ø§Øª Ø§Ù„Ù„ÙˆØºØ§Ø±ÙŠØªÙ… Ø§Ù„Ù…ØªÙ‚Ø·Ø¹."
                                            },
                            "formulas":  [
                                             {
-                                                "ar":  "A = g^a mod p؛ و B = g^b mod p؛ والمفتاح المشترك K = B^a mod p = A^b mod p.",
+                                                "ar":  "A = g^a mod pØ› Ùˆ B = g^b mod pØ› ÙˆØ§Ù„Ù…ÙØªØ§Ø­ Ø§Ù„Ù…Ø´ØªØ±Ùƒ K = B^a mod p = A^b mod p.",
                                                 "en":  "A = g^a mod p; B = g^b mod p; K = B^a mod p = A^b mod p."
                                             }
                                         ],
                            "advantages":  [
                                               {
-                                                  "ar":  "يمكن لطرفين اشتقاق السر نفسه عبر قناة عامة من دون إرسال السر؛ ويمكن للتبادلات المؤقتة الموثّقة توفير السرية الأمامية.",
+                                                  "ar":  "ÙŠÙ…ÙƒÙ† Ù„Ø·Ø±ÙÙŠÙ† Ø§Ø´ØªÙ‚Ø§Ù‚ Ø§Ù„Ø³Ø± Ù†ÙØ³Ù‡ Ø¹Ø¨Ø± Ù‚Ù†Ø§Ø© Ø¹Ø§Ù…Ø© Ù…Ù† Ø¯ÙˆÙ† Ø¥Ø±Ø³Ø§Ù„ Ø§Ù„Ø³Ø±Ø› ÙˆÙŠÙ…ÙƒÙ† Ù„Ù„ØªØ¨Ø§Ø¯Ù„Ø§Øª Ø§Ù„Ù…Ø¤Ù‚ØªØ© Ø§Ù„Ù…ÙˆØ«Ù‘Ù‚Ø© ØªÙˆÙÙŠØ± Ø§Ù„Ø³Ø±ÙŠØ© Ø§Ù„Ø£Ù…Ø§Ù…ÙŠØ©.",
                                                   "en":  "Two parties can derive the same secret over a public channel without sending that secret; ephemeral authenticated exchanges can provide forward secrecy."
                                               }
                                           ]

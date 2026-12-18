@@ -1,0 +1,9 @@
+CryptoLab sample file
+
+This plain text file is for testing the Files tab.
+
+You can encrypt it with DES or the hybrid option, then upload the saved encrypted package to test decryption.
+
+Sample message: Meet me at the library at 3 PM.
+
+This content is fictional and contains no private information.

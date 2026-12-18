@@ -16,6 +16,8 @@ class SimulationRequestDto {
   final int? p;
   final int? q;
   final int? e;
+  final String? mode;
+  final String? iv;
 
   const SimulationRequestDto({
     required this.algorithm,
@@ -28,6 +30,8 @@ class SimulationRequestDto {
     this.p,
     this.q,
     this.e,
+    this.mode,
+    this.iv,
   });
 
   factory SimulationRequestDto.fromJson(Map<String, dynamic> json) =>

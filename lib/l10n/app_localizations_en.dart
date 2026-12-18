@@ -340,7 +340,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dailyTipBody =>
-      'MD5 and S-DES are teaching tools. Real systems use SHA-256 and AES.';
+      'MD5, SHA-1, and classical ciphers are teaching tools. Use modern authenticated cryptography for real data.';
 
   @override
   String get exploreAlgorithms => 'Explore algorithms';

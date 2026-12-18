@@ -14,6 +14,8 @@ CryptoRequestDto _$CryptoRequestDtoFromJson(Map<String, dynamic> json) =>
       p: (json['p'] as num?)?.toInt(),
       q: (json['q'] as num?)?.toInt(),
       e: (json['e'] as num?)?.toInt(),
+      mode: json['mode'] as String?,
+      iv: json['iv'] as String?,
     );
 
 Map<String, dynamic> _$CryptoRequestDtoToJson(CryptoRequestDto instance) =>
@@ -24,6 +26,8 @@ Map<String, dynamic> _$CryptoRequestDtoToJson(CryptoRequestDto instance) =>
       'p': instance.p,
       'q': instance.q,
       'e': instance.e,
+      'mode': instance.mode,
+      'iv': instance.iv,
     };
 
 CryptoResponseDto _$CryptoResponseDtoFromJson(Map<String, dynamic> json) =>

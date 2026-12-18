@@ -19,12 +19,16 @@ import '../../../l10n/app_localizations.dart';
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
-  static const int _totalLessons = 4;
+  static const int _totalLessons = 10;
   static const List<(String, IconData, Color)> _algorithms = [
     ('MD5', Icons.fingerprint_rounded, Color(0xFFB45309)),
     ('S-DES', Icons.lock_rounded, Color(0xFF0E7490)),
     ('RSA', Icons.vpn_key_rounded, Color(0xFF4338CA)),
     ('Diffie-Hellman', Icons.swap_horiz_rounded, Color(0xFF047857)),
+    ('DES', Icons.lock_outline_rounded, Color(0xFF7C3AED)),
+    ('SHA-1', Icons.fingerprint_rounded, Color(0xFFB45309)),
+    ('Vigenere', Icons.text_fields_rounded, Color(0xFF0F766E)),
+    ('DSS / DSA', Icons.draw_outlined, Color(0xFFBE123C)),
   ];
 
   @override
@@ -50,7 +54,7 @@ class HomeScreen extends StatelessWidget {
         ],
       ),
       body: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
+        padding: const EdgeInsets.fromLTRB(20, 52, 20, 28),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -105,6 +109,23 @@ class HomeScreen extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             SectionHeader(title: l10n.quickActions),
+            AppCard(
+              onTap: () => Navigator.pushNamed(context, Routes.secureDataLab),
+              child: Row(
+                children: [
+                  Icon(Icons.hub_outlined, color: context.primaryColor),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      'Secure Data Lab',
+                      style: Theme.of(context).textTheme.titleSmall,
+                    ),
+                  ),
+                  const Icon(Icons.arrow_forward_ios_rounded, size: 16),
+                ],
+              ),
+            ),
+            const SizedBox(height: 10),
             AppCard(
               onTap: () => context.read<NavCubit>().selectIndex(2),
               child: Row(

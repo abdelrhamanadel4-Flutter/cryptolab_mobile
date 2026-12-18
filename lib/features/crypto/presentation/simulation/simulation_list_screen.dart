@@ -12,8 +12,12 @@ class SimulationListScreen extends StatelessWidget {
   static const _algorithms = <(String, IconData)>[
     ('md5', Icons.fingerprint_rounded),
     ('s-des', Icons.lock_rounded),
+    ('des', Icons.lock_outline_rounded),
+    ('vigenere', Icons.text_fields_rounded),
     ('rsa', Icons.vpn_key_rounded),
     ('diffie-hellman', Icons.swap_horiz_rounded),
+    ('sha-1', Icons.tag_rounded),
+    ('dss', Icons.draw_rounded),
   ];
 
   @override
@@ -96,6 +100,10 @@ class SimulationListScreen extends StatelessWidget {
   static String _name(String id) => switch (id) {
     'md5' => 'MD5',
     's-des' => 'S-DES',
+    'des' => 'DES',
+    'vigenere' => 'Vigenere',
+    'sha-1' => 'SHA-1',
+    'dss' => 'DSS',
     'rsa' => 'RSA',
     _ => 'Diffie-Hellman',
   };

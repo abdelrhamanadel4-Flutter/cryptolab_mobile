@@ -10,6 +10,8 @@ class CryptoRequestDto {
   final int? p;
   final int? q;
   final int? e;
+  final String? mode;
+  final String? iv;
 
   CryptoRequestDto({
     required this.algorithm,
@@ -18,6 +20,8 @@ class CryptoRequestDto {
     this.p,
     this.q,
     this.e,
+    this.mode,
+    this.iv,
   });
 
   factory CryptoRequestDto.fromJson(Map<String, dynamic> json) =>

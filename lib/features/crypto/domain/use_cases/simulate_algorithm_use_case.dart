@@ -21,6 +21,8 @@ class SimulateAlgorithmUseCase {
     int? p,
     int? q,
     int? e,
+    String? mode,
+    String? iv,
   }) => _repository.simulateAlgorithm(
     algorithm: algorithm,
     message: message,
@@ -32,5 +34,7 @@ class SimulateAlgorithmUseCase {
     p: p,
     q: q,
     e: e,
+    mode: mode,
+    iv: iv,
   );
 }

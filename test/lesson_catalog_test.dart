@@ -17,6 +17,10 @@ void main() {
       's-des',
       'rsa',
       'diffie-hellman',
+      'des',
+      'sha-1',
+      'dss',
+      'pipeline',
     });
     for (final lesson in catalog.algorithms) {
       expect(lesson.steps, isNotEmpty, reason: lesson.id);

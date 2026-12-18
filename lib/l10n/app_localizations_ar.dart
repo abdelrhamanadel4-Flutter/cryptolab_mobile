@@ -341,7 +341,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dailyTipBody =>
-      'MD5 وS-DES أدوات تعليمية. الأنظمة الحقيقية تستخدم SHA-256 وAES.';
+      'MD5 وSHA-1 والتشفير الكلاسيكي أدوات تعليمية. استخدم تشفيرًا حديثًا موثقًا لحماية البيانات الحقيقية.';
 
   @override
   String get exploreAlgorithms => 'استكشف الخوارزميات';

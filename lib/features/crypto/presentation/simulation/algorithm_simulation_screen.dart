@@ -40,20 +40,36 @@ class _AlgorithmSimulationView extends StatefulWidget {
 
 class _AlgorithmSimulationViewState extends State<_AlgorithmSimulationView> {
   final _formKey = GlobalKey<FormState>();
-  final _message = TextEditingController(text: 'abc');
-  final _key = TextEditingController(text: '1010000010');
+  late final _message = TextEditingController(
+    text: widget.algorithmId.toLowerCase() == 'rsa' ? '65' : 'abc',
+  );
+  late final _key = TextEditingController(
+    text: widget.algorithmId.toLowerCase() == 'vigenere' ? 'KEY' : '1010000010',
+  );
   final _prime = TextEditingController(text: '23');
   final _base = TextEditingController(text: '5');
   final _privateA = TextEditingController(text: '6');
   final _privateB = TextEditingController(text: '15');
-  final _rsaP = TextEditingController(text: '53');
-  final _rsaQ = TextEditingController(text: '59');
+  late final _rsaP = TextEditingController(
+    text: widget.algorithmId.toLowerCase() == 'dss' ? '23' : '53',
+  );
+  late final _rsaQ = TextEditingController(
+    text: widget.algorithmId.toLowerCase() == 'dss' ? '11' : '59',
+  );
   final _rsaE = TextEditingController(text: '3');
+  final _desKey = TextEditingController(text: '133457799BBCDFF1');
+  final _desIv = TextEditingController(text: '1234567890ABCDEF');
+  String _mode = 'CBC';
+  String _vigenereOperation = 'encrypt';
 
   String get _algorithm => widget.algorithmId.toLowerCase();
   bool get _isDh => _algorithm == 'diffie-hellman';
   bool get _isRsa => _algorithm == 'rsa';
   bool get _isSdes => _algorithm == 's-des';
+  bool get _isDss => _algorithm == 'dss';
+  bool get _isDes => _algorithm == 'des';
+  bool get _isVigenere => _algorithm == 'vigenere';
+  bool get _isBlockCipher => _isDes;
 
   @override
   void dispose() {
@@ -66,25 +82,47 @@ class _AlgorithmSimulationViewState extends State<_AlgorithmSimulationView> {
     _rsaP.dispose();
     _rsaQ.dispose();
     _rsaE.dispose();
+    _desKey.dispose();
+    _desIv.dispose();
     super.dispose();
   }
 
   int _int(TextEditingController controller) =>
       int.parse(controller.text.trim());
 
+  String? _hexValidator(String? value, int length) {
+    final text = value?.trim() ?? '';
+    if (text.length != length || !RegExp(r'^[0-9a-fA-F]+$').hasMatch(text)) {
+      return 'Enter exactly $length hexadecimal characters.';
+    }
+    return null;
+  }
+
   void _run() {
     if (!_formKey.currentState!.validate()) return;
     context.read<DhSimulationCubit>().run(
       algorithm: _algorithm,
       message: _isDh ? null : _message.text,
-      key: _isSdes ? _key.text.trim() : null,
+      key: _isSdes
+          ? _key.text.trim()
+          : _isDes
+          ? _desKey.text.trim()
+          : _isVigenere
+          ? _key.text.trim()
+          : null,
       prime: _isDh ? _int(_prime) : null,
       base: _isDh ? _int(_base) : null,
       privateA: _isDh ? _int(_privateA) : null,
       privateB: _isDh ? _int(_privateB) : null,
-      p: _isRsa ? _int(_rsaP) : null,
-      q: _isRsa ? _int(_rsaQ) : null,
-      e: _isRsa ? _int(_rsaE) : null,
+      p: (_isRsa || _isDss) ? _int(_rsaP) : null,
+      q: (_isRsa || _isDss) ? _int(_rsaQ) : null,
+      e: (_isRsa || _isDss) ? _int(_rsaE) : null,
+      mode: _isVigenere
+          ? _vigenereOperation
+          : _isBlockCipher
+          ? _mode
+          : null,
+      iv: _isBlockCipher && _mode == 'CBC' ? _desIv.text.trim() : null,
     );
   }
 
@@ -104,8 +142,10 @@ class _AlgorithmSimulationViewState extends State<_AlgorithmSimulationView> {
             ),
             const SizedBox(height: 18),
             if (_isDh) ..._dhFields(l10n),
-            if (_isRsa) ..._rsaFields(l10n),
+            if (_isRsa || _isDss) ..._rsaFields(l10n),
             if (_isSdes) ..._sdesFields(l10n),
+            if (_isVigenere) ..._vigenereFields(),
+            if (_isBlockCipher) ..._blockCipherFields(l10n),
             if (!_isDh) ...[
               CustomTextFormField(
                 controller: _message,
@@ -206,7 +246,7 @@ class _AlgorithmSimulationViewState extends State<_AlgorithmSimulationView> {
         Expanded(
           child: CustomTextFormField(
             controller: _rsaP,
-            label: 'Prime p',
+            label: _isDss ? 'DSS prime p' : 'Prime p',
             keyboardType: TextInputType.number,
             validator: (value) => AppValidators.prime(value, l10n),
           ),
@@ -215,7 +255,7 @@ class _AlgorithmSimulationViewState extends State<_AlgorithmSimulationView> {
         Expanded(
           child: CustomTextFormField(
             controller: _rsaQ,
-            label: 'Prime q',
+            label: _isDss ? 'DSS prime q' : 'Prime q',
             keyboardType: TextInputType.number,
             validator: (value) => AppValidators.prime(value, l10n),
           ),
@@ -225,7 +265,7 @@ class _AlgorithmSimulationViewState extends State<_AlgorithmSimulationView> {
     const SizedBox(height: 12),
     CustomTextFormField(
       controller: _rsaE,
-      label: 'Public exponent e',
+      label: _isDss ? 'DSS parameter e' : 'Public exponent e',
       keyboardType: TextInputType.number,
       validator: (value) => AppValidators.positiveInteger(value, l10n),
     ),
@@ -238,6 +278,60 @@ class _AlgorithmSimulationViewState extends State<_AlgorithmSimulationView> {
       label: 'S-DES 10-bit key',
       keyboardType: TextInputType.number,
       validator: (value) => AppValidators.binary(value, 10, l10n),
+    ),
+    const SizedBox(height: 12),
+  ];
+
+  List<Widget> _blockCipherFields(AppLocalizations l10n) => [
+    CustomTextFormField(
+      controller: _desKey,
+      label: 'DES key (16 hex characters)',
+      validator: (value) => _hexValidator(value, 16),
+    ),
+    const SizedBox(height: 12),
+    DropdownButtonFormField<String>(
+      initialValue: _mode,
+      decoration: const InputDecoration(labelText: 'Block mode'),
+      items: const [
+        DropdownMenuItem(value: 'CBC', child: Text('CBC')),
+        DropdownMenuItem(value: 'ECB', child: Text('ECB')),
+      ],
+      onChanged: (value) => setState(() => _mode = value ?? 'CBC'),
+    ),
+    if (_mode == 'CBC') ...[
+      const SizedBox(height: 12),
+      CustomTextFormField(
+        controller: _desIv,
+        label: 'IV (16 hex characters)',
+        validator: (value) => _hexValidator(value, 16),
+      ),
+    ],
+    const SizedBox(height: 12),
+  ];
+
+  List<Widget> _vigenereFields() => [
+    CustomTextFormField(
+      controller: _key,
+      label: 'Vigenere key (English letters only)',
+      validator: (value) =>
+          value != null && RegExp(r'^[A-Za-z]+$').hasMatch(value.trim())
+          ? null
+          : 'Use English letters only, with no spaces or symbols.',
+    ),
+    const SizedBox(height: 12),
+    DropdownButtonFormField<String>(
+      initialValue: _vigenereOperation,
+      decoration: const InputDecoration(labelText: 'Operation'),
+      items: const [
+        DropdownMenuItem(value: 'encrypt', child: Text('Encrypt')),
+        DropdownMenuItem(value: 'decrypt', child: Text('Decrypt')),
+      ],
+      onChanged: (value) =>
+          setState(() => _vigenereOperation = value ?? 'encrypt'),
+    ),
+    const SizedBox(height: 8),
+    const Text(
+      'The backend trace explains UTF-8 input, A=0 through Z=25 key shifts, key repetition over English letters, and the final result. Other characters do not consume key positions.',
     ),
     const SizedBox(height: 12),
   ];
@@ -392,6 +486,46 @@ class _SimulationChallengeState extends State<_SimulationChallenge> {
       correctIndex: 0,
       explanation:
           'The public key can be shared. The matching private key must be kept private.',
+    ),
+    'des' => const _ChallengeQuestion(
+      question: 'How many rounds does DES use?',
+      answers: ['16 rounds', '8 rounds', '32 rounds'],
+      correctIndex: 0,
+      explanation:
+          'DES processes each block through 16 Feistel rounds. It is now considered insecure for protecting real data.',
+    ),
+    'vigenere' => const _ChallengeQuestion(
+      question: 'Which characters use up positions in the Vigenere key?',
+      answers: [
+        'English ASCII letters only',
+        'Every character including spaces',
+        'Punctuation only',
+      ],
+      correctIndex: 0,
+      explanation:
+          'The key repeats across English A–Z and a–z letters. Spaces, punctuation, digits, and non-English characters do not consume a key position.',
+    ),
+    'sha-1' => const _ChallengeQuestion(
+      question: 'Can SHA-1 be decrypted to recover the message?',
+      answers: [
+        'No, it is a one-way hash',
+        'Yes, with a public key',
+        'Yes, with an IV',
+      ],
+      correctIndex: 0,
+      explanation:
+          'SHA-1 produces a digest and has no decryption operation. It is outdated for security-sensitive integrity checks.',
+    ),
+    'dss' => const _ChallengeQuestion(
+      question: 'What does a digital signature help verify?',
+      answers: [
+        'Authenticity and message integrity',
+        'Message secrecy by itself',
+        'The sender’s password',
+      ],
+      correctIndex: 0,
+      explanation:
+          'A digital signature helps verify who signed the data and whether it changed. It does not encrypt the message.',
     ),
     _ => const _ChallengeQuestion(
       question: 'What do Alice and Bob calculate with Diffie–Hellman?',
@@ -551,6 +685,30 @@ class _AlgorithmFlowAnimation extends StatelessWidget {
       _FlowPhase('Calculate n, φ', Icons.calculate_rounded),
       _FlowPhase('Create keys', Icons.vpn_key_rounded),
       _FlowPhase('Transform', Icons.lock_rounded),
+    ],
+    'des' => const [
+      _FlowPhase('Input block', Icons.notes_rounded),
+      _FlowPhase('Initial permutation', Icons.shuffle_rounded),
+      _FlowPhase('16 Feistel rounds', Icons.loop_rounded),
+      _FlowPhase('Cipher block', Icons.lock_rounded),
+    ],
+    'vigenere' => const [
+      _FlowPhase('UTF-8 input', Icons.text_fields_rounded),
+      _FlowPhase('Key shifts', Icons.key_rounded),
+      _FlowPhase('Repeat key', Icons.repeat_rounded),
+      _FlowPhase('Ciphertext', Icons.lock_rounded),
+    ],
+    'sha-1' => const [
+      _FlowPhase('Message', Icons.text_fields_rounded),
+      _FlowPhase('Padding', Icons.space_bar_rounded),
+      _FlowPhase('Compression rounds', Icons.loop_rounded),
+      _FlowPhase('160-bit digest', Icons.fingerprint_rounded),
+    ],
+    'dss' => const [
+      _FlowPhase('Message', Icons.text_fields_rounded),
+      _FlowPhase('Hash message', Icons.fingerprint_rounded),
+      _FlowPhase('Create signature', Icons.draw_rounded),
+      _FlowPhase('Verify signature', Icons.verified_rounded),
     ],
     _ => const [
       _FlowPhase('Public p, g', Icons.public_rounded),
@@ -834,6 +992,10 @@ class _AnimatedFlowConnector extends StatelessWidget {
 String _name(String id) => switch (id) {
   'md5' => 'MD5',
   's-des' => 'S-DES',
+  'des' => 'DES',
+  'vigenere' => 'Vigenere',
+  'sha-1' => 'SHA-1',
+  'dss' => 'DSS',
   'rsa' => 'RSA',
   _ => 'Diffie-Hellman',
 };

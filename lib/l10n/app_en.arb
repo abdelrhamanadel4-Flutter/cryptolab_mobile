@@ -124,7 +124,7 @@
   "inProgress": "In progress",
   "notStarted": "Not started",
   "dailyTip": "Did you know?",
-  "dailyTipBody": "MD5 and S-DES are teaching tools. Real systems use SHA-256 and AES.",
+  "dailyTipBody": "MD5, SHA-1, and classical ciphers are teaching tools. Use modern authenticated cryptography for real data.",
   "exploreAlgorithms": "Explore algorithms",
   "viewProgress": "View progress",
 

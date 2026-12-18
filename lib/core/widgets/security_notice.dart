@@ -14,7 +14,7 @@ class SecurityNotice extends StatelessWidget {
   const SecurityNotice({
     super.key,
     required this.message,
-    this.title,
+    this.title, 
     this.tone = NoticeTone.info,
     this.icon,
   });
